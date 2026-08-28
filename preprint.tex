@@ -77,10 +77,10 @@
 		      \item I should also discuss transcription initiation rate, it's the main regulator of
 		            transcript abundance.
 	      \end{itemize}
-	\item Many other kinetic rates are important, e.g \citet{mullerNuclearExportLimiting2024}
+	\item Many other kinetic rates are important, e.g., \citet{mullerNuclearExportLimiting2024}
 	      recently showed that the speed of nuclear export is largely variable and influences the mRNA
 	      lifetime.
-	      Also, translation efficiency is widely studied \citep{gingoldDeterminantsTranslationEfficiency2011}, as it affect the proteins abundance.
+	      Also, translation efficiency is widely studied \citep{gingoldDeterminantsTranslationEfficiency2011}, as it affects protein abundance.
 	      However, our work here will focus only on rates of transcription initiation, elongation, splicing, and RNA degradation, as these rates affect total RNA-seq data and we will be able to capture them in our model.
 	\item Measuring RNA kinetic rates is challenging, dedicated experiments are needed.
 	      Usually, these methods rely on RNA labeling \citep{furlanDynamicsTranscriptionalPosttranscriptional2021}.
@@ -263,7 +263,7 @@ The full derivation is provided in the \nameref{supplementary_methods}.
 We obtain the following solution:
 \begin{tcolorbox}[
 		colback=white, colframe=black, boxrule=0.4pt, arc=1pt,
-		title=Steady state solution, fonttitle=\bfseries\small,
+		title=Steady-state solution, fonttitle=\bfseries\small,
 		coltitle=black, colbacktitle=white, % subtle: no colored title bar
 		left=6pt, right=6pt, top=4pt, bottom=4pt,
 	]
@@ -285,7 +285,7 @@ We will now comment on the steady-state solution described above.
 	      integrating the density $\rho(x)$ over the gene and intron body, respectively.
 	      For this reason, they scale proportionally with $L_{\mathrm{gene}}$ and $L_{\mathrm{intron}}$, respectively.
 	\item In contrast, $T_{\mathrm{mature}}$ and $I_{\mathrm{unspliced}}$ are pools of fully
-	      transcribed molecules, therefore, they have no dependence on the gene or intron length.
+	      transcribed molecules, and therefore have no dependence on the gene or intron length.
 	      Each of them scales proportionally with the common production rate $k_{\mathrm{init}}$, and inversely proportionally with their corresponding removal rate.
 	      The removal rate of mature transcripts is the degradation rate $k_{\mathrm{deg}}$, while the removal rate of unspliced introns is $k_{\mathrm{splice}}$, representing the speed of intron splicing and degradation.
 \end{itemize}
@@ -348,7 +348,7 @@ a mixture coefficient giving the proportion of reads from nascent introns:
 The constant term $2$ accounts for the fact that a nascent intron is, on average, only half transcribed, and therefore produces about half as many reads as a fully transcribed unspliced intron.
 This follows from the uniform polymerase density \eqref{eq:rho_ss}.
 
-Plugging in the steady state solution for $I_{\mathrm{nascent}}$ and $I_{\mathrm{unspliced}}$, we
+Plugging in the steady-state solution for $I_{\mathrm{nascent}}$ and $I_{\mathrm{unspliced}}$, we
 obtain:
 \begin{equation} \label{eq:pi_rates}
 	\pi = \frac{{L_{\mathrm{intron}} \cdot k_\mathrm{splice}}}{L_{\mathrm{intron}} \cdot k_\mathrm{splice} + 2 \cdot k_\mathrm{elong}}
@@ -530,7 +530,7 @@ We will now comment on the model predictions described above.
 	\item The predicted intronic reads are split into the two pools of the mixture
 	      \eqref{eq:mixture}: reads from nascent introns \eqref{eq:pred_mu_nascent}, and reads from
 	      unspliced introns \eqref{eq:pred_mu_unspliced}.
-	      Their changes between conditions are $\boldsymbol{\alpha} - \boldsymbol{\beta}_i$ and $\boldsymbol{\alpha} - \boldsymbol{\gamma}_i$, matching the steady state pools \eqref{eq:i_nas_ss} and \eqref{eq:i_unspliced_ss}.
+	      Their changes between conditions are $\boldsymbol{\alpha} - \boldsymbol{\beta}_i$ and $\boldsymbol{\alpha} - \boldsymbol{\gamma}_i$, matching the steady-state pools \eqref{eq:i_nas_ss} and \eqref{eq:i_unspliced_ss}.
 	      The two pools are only intermediate quantities, and enter the likelihood through $\boldsymbol{\mu}^{\mathrm{intron}}_{i}$ and $\boldsymbol{\pi}_{i}$.
 	\item The prediction of $\boldsymbol{\pi}_i$ \eqref{eq:pred_pi} is the fraction of intronic
 	      reads originating from nascent introns, as defined in \eqref{eq:pi_counts}.
@@ -765,13 +765,13 @@ Its LFC may again be specific to an intron, specific to a gene, or shared across
 \subsection{Compositional Non-identifiability} \label{subsec:compositional_nonidef}
 
 RNA-seq data are compositional \citep{quinnUnderstandingSequencingData2018}, meaning that counts describe the proportions of the RNA species within a sample, while the total number of reads of a sample is set by the sequencing run rather than by the amount of RNA in the cells.
-This is the second source of non-identifiability, in addition to structural non-identifiability discussed above, and it is a property of the data rather than of our model.
+This is the second source of non-identifiability, in addition to the structural non-identifiability discussed above, and it is a property of the data rather than of our model.
 In a standard differential expression analysis, a change in the molecule counts shared by all genes is for this reason not identifiable, as multiplying all the counts of a sample by a factor $c \in \mathbb{R}_+$ is absorbed into the library size.
 Such an analysis therefore estimates an LFC of every gene relative to the other ones, with the reference given by the way in which the library sizes are estimated.
 The methods, such as the median of ratios \citep{andersDifferentialExpressionAnalysis2010}, are constructed so that this estimate is not driven by the genes whose counts do change, and the LFCs are then reported relative to the bulk of the genes.
 We will now discuss what the compositional structure of the data means for our model.
 
-We first note from the steady state solution \eqref{eq:t_nas_ss}--\eqref{eq:i_unspliced_ss} that $k_{\mathrm{init}}$ scales the abundance of every type of RNA molecule, and that it is the only rate which does so.
+We first note from the steady-state solution \eqref{eq:t_nas_ss}--\eqref{eq:i_unspliced_ss} that $k_{\mathrm{init}}$ scales the abundance of every type of RNA molecule, and that it is the only rate which does so.
 Multiplying $k_{\mathrm{init}}$ of all genes of a sample by a common factor $c \in \mathbb{R}_+$ therefore multiplies the number of RNA molecules of every type in that sample by $c$, and leaves the proportions between them unchanged.
 Such a change is absorbed into the library size, exactly as in a standard differential expression analysis, and is not identifiable from RNA-seq data.
 This is also the second of the two reasons, mentioned in the section \nameref{subsec:model_variants}, why the global variant of our model does not share $\boldsymbol{\alpha}$ across the genes.
@@ -783,7 +783,7 @@ This global change may come from any of the kinetic rates, for example, from a c
 Global changes in kinetic rates will scale all the counts of the gene of interest by a common factor, mimicking a change of $k_{\mathrm{init}}$ of that gene.
 Our model therefore absorbs the violation into $\boldsymbol{\alpha}$, the only parameter which contains $k_{\mathrm{init}}$.
 Quantities derived from $\boldsymbol{\alpha}$ are also affected by such global changes, for example $\boldsymbol{\alpha} - \boldsymbol{\beta}_i$ \eqref{eq:lfc_init_over_elong}, the LFC of the ratio $k_{\mathrm{init}} / k_{\mathrm{elong},i}$.
-The parameters $\boldsymbol{\beta}_i$ and $\boldsymbol{\gamma}_i$ are not affected, neither is their difference $\boldsymbol{\beta}_i - \boldsymbol{\gamma}_i$ \eqref{eq:lfc_elong_over_splice}, which the coverage-only variant of the section \nameref{subsec:model_variants} estimates as a parameter of its own.
+The parameters $\boldsymbol{\beta}_i$ and $\boldsymbol{\gamma}_i$ are not affected, and neither is their difference $\boldsymbol{\beta}_i - \boldsymbol{\gamma}_i$ \eqref{eq:lfc_elong_over_splice}, which the coverage-only variant of the section \nameref{subsec:model_variants} estimates as a parameter of its own.
 
 The same argument as above also applies when $\boldsymbol{\beta}$ and $\boldsymbol{\gamma}$ are shared across the genes, so the global variant is not affected either.
 A change of $k_{\mathrm{deg}}$, $k_{\mathrm{elong}}$ or $k_{\mathrm{splice}}$ shared by all the genes is therefore still captured by $\boldsymbol{\beta}$ and $\boldsymbol{\gamma}$, and $k_{\mathrm{init}}$ is the only rate whose globally shared change is non-identifiable.
@@ -823,7 +823,7 @@ Implementation details, more math details, etc.
 
 \begin{itemize}
 
-	\item Note about constant $k_{elong}$ acroos the gene body: This is somewhat simplifying
+	\item Note about constant $k_{elong}$ across the gene body: This is a somewhat simplifying
 	      assumption, as the elongation speed was reported to vary inside a gene body as well,
 	      specifically being slower for the first 10-15 kb and then accelerating downstream
 	      \citep{munizRNAPolymeraseII2021}.
@@ -831,7 +831,7 @@ Implementation details, more math details, etc.
 	\item Note about transcript heterogeneity: ODE (exponential decay term) assumes a well-mixed pool
 	      of mature transcripts.
 	      In some experimental settings, the pool of measured transcripts is not well-mixed: for example, with nascent sequencing via EU-seq, only transcripts finished recently are captured.
-	      The mature transcripts is such pool may not be degraded exponentially.
+	      The mature transcripts in such a pool may not be degraded exponentially.
 	      A model that captures the transcript heterogeneity, e.g., with length of polyA tail serving as transcript 'health-bar', may be more appropriate.
 
 	\item TODO: Add computation of the steady-state solution
