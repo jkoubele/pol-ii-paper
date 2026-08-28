@@ -61,37 +61,37 @@
 
 \section{Introduction}
 \begin{itemize}
-	\item RNA metabolism is dynamic system, speed of reactions = kinetic rates.
+	\item RNA metabolism is a dynamic system, speed of reactions = kinetic rates.
 	      Kinetic rates are important \citep{furlanDynamicsTranscriptionalPosttranscriptional2021}.
 	      \begin{itemize}
 		      \item For example, \citet{vockRNADecayCafeUniformlyProcessed2025} recently estimated
 		            that variability in RNA degradation rate explains at least 25\% of variability
 		            in transcript abundances between different human cell lines.
-		            In immune system, control of RNA decay plays an especially important regulatory role \citep{schottNetworksControllingMRNA2010}.
-		      \item Transcription elongations speed also plays an important role in RNA metabolism.
+		            In the immune system, control of RNA decay plays an especially important regulatory role \citep{schottNetworksControllingMRNA2010}.
+		      \item Transcription elongation speed also plays an important role in RNA metabolism.
 		            Changes in Pol II speed can affect several co-transcriptional processes, such as splicing, $\text{m}^{6}$A RNA methylation, and polyadenylation \citep{munizRNAPolymeraseII2021}.
 		            Recently, a study of \citet{debesAgeingassociatedChangesTranscriptional2023} showed that organism aging is associated with an increase in Pol II speed, whereas lifespan-prolonging interventions tend to decrease it.
 		      \item The speed of intron splicing (time needed to splice the intron out of the
 		            transcript) is another important aspect of RNA metabolism.
-		            The estimates of intron splicing speed varies a lot, ranging from several seconds up to 15 minutes \citep{alpertPerfectTimingSplicing2017, shenasaPremRNASplicingIts2023, sethiSinglemoleculeMultimodalTiming2025}.
+		            The estimates of intron splicing speed vary a lot, ranging from several seconds up to 15 minutes \citep{alpertPerfectTimingSplicing2017, shenasaPremRNASplicingIts2023, sethiSinglemoleculeMultimodalTiming2025}.
 		      \item I should also discuss transcription initiation rate, it's the main regulator of
 		            transcript abundance.
 	      \end{itemize}
 	\item Many other kinetic rates are important, e.g \citet{mullerNuclearExportLimiting2024}
-	      recently showed that speed of nuclear export is largely variable and influence the mRNA
+	      recently showed that the speed of nuclear export is largely variable and influences the mRNA
 	      lifetime.
-	      Also translation efficency is widely studied \citep{gingoldDeterminantsTranslationEfficiency2011}, as it affect the proteins abundance.
-	      However, our work here will focus only on rates of transcription initiation, elongation, splicing and RNA degradation, as these rates affect total RNA-seq data and we will be able to capture them in our model.
+	      Also, translation efficiency is widely studied \citep{gingoldDeterminantsTranslationEfficiency2011}, as it affect the proteins abundance.
+	      However, our work here will focus only on rates of transcription initiation, elongation, splicing, and RNA degradation, as these rates affect total RNA-seq data and we will be able to capture them in our model.
 	\item Measuring RNA kinetic rates is challenging, dedicated experiments are needed.
 	      Usually, these methods rely on RNA labeling \citep{furlanDynamicsTranscriptionalPosttranscriptional2021}.
 	      \begin{itemize}
-		      \item Maybe I can elaborate bit more on these method, but only briefly, as they are
+		      \item Maybe I can elaborate a bit more on these methods, but only briefly, as they are
 		            not the focus of my work.
 	      \end{itemize}
 
 	\item Here, we discuss how total RNA-seq can be used to say something about these rates.
-	      Total RNA-seq data are common, easy to produce, and large amount of them is already available.
-	      However, due to 'static' nature of total RNA-seq data, our measurements will be bit more limited.
+	      Total RNA-seq data are common, easy to produce, and a large amount of them is already available.
+	      However, due to the 'static' nature of total RNA-seq data, our measurements will be a bit more limited.
 
 \end{itemize}
 
@@ -101,19 +101,19 @@ Here we briefly review methods most relevant to our approach; for a more compreh
 	\item \citet{ameurTotalRNASequencing2011} described the relation between intron coverage and
 	      transcription elongation speed in total RNA-seq.
 	      This principle was then used in subsequent works which attempted to model transcription elongation speed from total RNA-seq \citep{jonkersGenomewideDynamicsPol2014, kawamuraStatisticalInferenceRate2019, debesAgeingassociatedChangesTranscriptional2023}.
-	\item The SnapSHot-Seq method \citep{graySnapShotSeqMethodExtracting2014} also uses shape of
-	      intronic coverage, but assumes constant elongation speed, and used the intronic coverage
+	\item The SnapSHot-Seq method \citep{graySnapShotSeqMethodExtracting2014} also uses the shape of
+	      intronic coverage, but assumes constant elongation speed, and uses the intronic coverage
 	      to compute other kinetic rates.
-	      Describes intron coverage as mixture of unspliced and nascent introns exactly as I do.
-	\item The INSPEcT- method \citep{furlanGenomewideDynamicsRNA2020} is conceptually bit similar
+	      Describes intron coverage as a mixture of unspliced and nascent introns exactly as I do.
+	\item The INSPEcT- method \citep{furlanGenomewideDynamicsRNA2020} is conceptually a bit similar
 	      to my work, but focuses on between-gene comparison rather than between-conditions
 	      comparison.
 	\item The EISA method \citep{gaidatzisAnalysisIntronicExonic2015} is more similar to my
-	      approach, count intron and exons counts per gene and compute LFC of them between
+	      approach, count intron and exon counts per gene and compute LFC of them between
 	      conditions.
 	\item The REMBRANDTS method \citep{alkallasInferenceRNADecay2017} builds on EISA, works with
-	      assumption that splicing machinery may saturate for highly expressed gene, somehow pools
-	      information across genes to remove this bias from EISA-based method.
+	      the assumption that splicing machinery may saturate for highly expressed genes, and somehow pools
+	      information across genes to remove this bias from the EISA-based method.
 \end{itemize}
 
 \section{Dynamical Model of RNA Metabolism} \label{dynamical_model}
@@ -125,10 +125,10 @@ Mathematically, the model couples a transport partial differential equation (PDE
 
 \subsection{Model Schema and Kinetic Rates}
 
-The transcription is started by the RNA polymerase binding to the transcription start site (TSS) on DNA.
-Then, the RNA polymerase transcribes DNA by moving on it, elongating the nascent transcript.
+Transcription is started by the RNA polymerase binding to the transcription start site (TSS) on DNA.
+Then, the RNA polymerase transcribes DNA by moving along it, elongating the nascent transcript.
 Once an intron is fully transcribed, the splicing machinery removes the intron from the transcript and degrades it.
-Finally, mature transcripts live in the cell, until they are eventually degraded.
+Finally, mature transcripts live in the cell until they are eventually degraded.
 The schema of this model is visualized in figure~\ref{fig:rna_metabolism_schema}.
 
 \begin{figure}[htbp]
@@ -137,7 +137,7 @@ The schema of this model is visualized in figure~\ref{fig:rna_metabolism_schema}
 	\caption{Schema of RNA metabolism.} \label{fig:rna_metabolism_schema}
 \end{figure}
 
-Our description focuses only on the processes in the RNA metabolism that can be captured by total RNA-seq data.
+Our description focuses only on the processes in RNA metabolism that can be captured by total RNA-seq data.
 Other processes, such as nuclear export or translation, are not reflected in total RNA-seq, and we therefore omit them in our model.
 
 The four processes described in our model - transcription initiation, transcription elongation,
@@ -159,14 +159,14 @@ the following kinetic parameters:
 		      \mathrm{s}^{-1}$.
 \end{itemize}
 We assume that the kinetic rates may be different for different genes, and that the splicing speed may also vary for different introns in a given gene.
-Moreover, we assume that the kinetic rates may vary between conditions of the sample (e.g. comparing treated versus control samples), and this variation is what our statistical model (described in the section \nameref{inference_model}) aims to estimate.
+Moreover, we assume that the kinetic rates may vary between conditions of the sample (e.g., comparing treated versus control samples), and this variation is what our statistical model (described in the section \nameref{inference_model}) aims to estimate.
 
 Besides these variations, we assume the kinetic rates to be constant.
 That is, while our model will describe how abundances of different RNA molecules change in time, the kinetic rates themselves are assumed to stay unchanged.
 Moreover, we assume that the elongation speed $k_{\mathrm{elong}}$ is constant across the whole gene; we will partially relax this assumption in the section \nameref{inference_model}.
 
-We also assume the transcription to start only at TSS, and terminate at transcription end site (TES).
-That is, we assume no cryptic initiation within the gene body, and also no premature termination of the transcription.
+We also assume that transcription starts only at the TSS and terminates at the transcription end site (TES).
+That is, we assume no cryptic initiation within the gene body, and also no premature termination of transcription.
 
 \subsection{State Variables}
 We will describe the model state by the following variables: density of the polymerases transcribing the gene $\rho(x)$, number of mature transcripts $T_{\mathrm{mature}}$, and, for each intron in the gene, the number of fully transcribed but unspliced introns $I_{\mathrm{unspliced}}$.
@@ -180,8 +180,8 @@ The gene length is measured in base-pairs, $\left[ L_{\mathrm{gene}} \right]= \m
 We consider the gene to be a continuous interval $\left[0, L_{\mathrm{gene}} \right]$.
 
 The polymerases transcribing the gene are modeled by a continuous density function $\rho(x), x \in \left[0, L_{\mathrm{gene}} \right]$.
-The density is measured in the number of polymerases per base-pair, $[\rho] = \mathrm{polymerases}\cdot\mathrm{bp}^{-1}$.
-The density $\rho(x)$ is non-negative, and can be used to obtain the amount of polymerases located in any interval $(a,b)$ as $\int_{a}^{b} \rho(x) dx$.
+The density is measured in the number of polymerases per base pair, $[\rho] = \mathrm{polymerases}\cdot\mathrm{bp}^{-1}$.
+The density $\rho(x)$ is non-negative and can be used to obtain the amount of polymerases located in any interval $(a,b)$ as $\int_{a}^{b} \rho(x) dx$.
 
 Specifically, we will denote the number of nascent transcripts (which is equal to the number of
 transcribing polymerases) as
@@ -189,7 +189,7 @@ transcribing polymerases) as
 	T_{\mathrm{nascent}} = \int_{0}^{L_{\mathrm{gene}}} \rho(x) dx
 \end{equation}
 
-Besides the number of nascent transcripts, we will be also interested in the number of polymerases that currently transcribe given intron.
+Besides the number of nascent transcripts, we will also be interested in the number of polymerases that currently transcribe a given intron.
 We will consider an intron of length $L_{\mathrm{intron}}$, starting at a location $s$.
 We denote the amount of nascent introns (i.e., the number of
 polymerases transcribing the intron) as
@@ -201,12 +201,12 @@ We denote the scalar amount of finished transcripts present in the sample as $T_
 We use the term \textit{mature} loosely to mean a transcript whose transcription has finished; while most such transcripts are also fully processed, a fraction may still be undergoing processing (e.g.\ polyadenylation or splicing).
 We do not model these processing steps explicitly and treat all finished transcripts as a single pool $T_{\mathrm{mature}}$.
 
-Similarly, for given intron, we denote the amount of finished, but yet unspliced introns as $I_{\mathrm{unspliced}}$.
-We don't make any assumptions about the transcript in which such unspliced intron is located: the transcript may be nascent, transcribed but not processed yet, or the unspliced intron may be retained in otherwise mature transcript.
+Similarly, for a given intron, we denote the amount of finished but yet unspliced introns as $I_{\mathrm{unspliced}}$.
+We don't make any assumptions about the transcript in which such an unspliced intron is located: the transcript may be nascent, transcribed but not processed yet, or the unspliced intron may be retained in an otherwise mature transcript.
 
 \subsection{Model Dynamics}
 We will now describe the dynamics of our model.
-For the sake of brevity, we will write the explicit time argument only for the variables that depend also on the location $x$.
+For the sake of brevity, we will write the explicit time argument only for the variables that also depend on the location $x$.
 
 To begin with, we define the polymerase flux as
 \begin{equation} \label{eq:flux_def}
@@ -254,11 +254,11 @@ We will now discuss the model dynamics in more detail.
 
 \end{itemize}
 
-\subsection{Steady State Solution} \label{subsec:steady_state}
-We will now derive the steady state solution of our model.
-Since total RNA-seq provides only a single snapshot in time, our inference model (described in the section \nameref{inference_model}) assumes that the system is at steady state, i.e. the cells are in homeostasis.
+\subsection{Steady-State Solution} \label{subsec:steady_state}
+We will now derive the steady-state solution of our model.
+Since total RNA-seq provides only a single snapshot in time, our inference model (described in the section \nameref{inference_model}) assumes that the system is at steady state, i.e., the cells are in homeostasis.
 
-To obtain the steady state solution, we set time derivatives of all variables to zero.
+To obtain the steady-state solution, we set time derivatives of all variables to zero.
 The full derivation is provided in the \nameref{supplementary_methods}.
 We obtain the following solution:
 \begin{tcolorbox}[
@@ -277,7 +277,7 @@ We obtain the following solution:
 		\end{align}
 	\end{subequations}
 \end{tcolorbox}
-We will now comment on the steady state solution described above.
+We will now comment on the steady-state solution described above.
 \begin{itemize}
 	\item The density $\rho(x)$ is uniform over the whole gene body.
 	      Its value scales proportionately with $k_{\mathrm{init}}$ and inversely proportionally with $k_{\mathrm{elong}}$.
@@ -285,8 +285,8 @@ We will now comment on the steady state solution described above.
 	      integrating the density $\rho(x)$ over the gene and intron body, respectively.
 	      For this reason, they scale proportionally with $L_{\mathrm{gene}}$ and $L_{\mathrm{intron}}$, respectively.
 	\item In contrast, $T_{\mathrm{mature}}$ and $I_{\mathrm{unspliced}}$ are pools of fully
-	      transcribed molecules, therefore they have no dependence on the gene or intron length.
-	      Each of them scales proportionally with the common production rate $k_{\mathrm{init}}$, and inversely proportionately with their corresponding removal rate.
+	      transcribed molecules, therefore, they have no dependence on the gene or intron length.
+	      Each of them scales proportionally with the common production rate $k_{\mathrm{init}}$, and inversely proportionally with their corresponding removal rate.
 	      The removal rate of mature transcripts is the degradation rate $k_{\mathrm{deg}}$, while the removal rate of unspliced introns is $k_{\mathrm{splice}}$, representing the speed of intron splicing and degradation.
 \end{itemize}
 
@@ -318,9 +318,9 @@ We describe it, and which of the estimated quantities it affects, in the section
 
 \section{Inference Model} \label{inference_model}
 Here we describe our inference model, working with total RNA-seq data.
-As shown in the section \nameref{subsec:structural_nonidef}, the individual kinetic rates are not identifiable from steady state observations, and only their ratios can be estimated.
+As shown in the section \nameref{subsec:structural_nonidef}, the individual kinetic rates are not identifiable from steady-state observations, and only their ratios can be estimated.
 Our inference model focuses on comparing biological conditions, and estimates LFCs of these ratios between the conditions.
-Throughout this section we assume the system is at steady state, and, unless stated otherwise, we retain the modeling assumptions introduced in the section \nameref{dynamical_model}.
+Throughout this section, we assume the system is at steady state, and, unless stated otherwise, we retain the modeling assumptions introduced in the section \nameref{dynamical_model}.
 
 \subsection{Distinguishing Nascent and Unspliced Introns by Read Coverage} \label{subsec:coverage_shape}
 
@@ -332,7 +332,7 @@ Here we focus on the shape; the scale enters our model through the read counts, 
 
 We now consider an intron of length $L_{\mathrm{intron}}$; without loss of generality, we assume that it starts at position $s=0$.
 We will model each short sequencing read as a point $x \in \left[0, L_{\mathrm{intron}} \right]$.
-The shape of read coverage can be then described by probability density $p(x)$, specifying the location of reads.
+The shape of read coverage can then be described by a probability density $p(x)$, specifying the location of reads.
 Nascent and unspliced introns produce
 reads with different location distributions; the overall density $p(x)$ is therefore a mixture
 distribution:
@@ -372,7 +372,7 @@ This gives us:
 \begin{equation} \label{eq:nascent_density_propto}
 	p_{\mathrm{nascent}}(x)  \propto \int_{x}^{L_{\mathrm{intron}}} \rho (z) dz
 \end{equation}
-The steady state solution \eqref{eq:rho_ss} gives a polymerase density $\rho(x)$ that is constant over the gene body.
+The steady-state solution \eqref{eq:rho_ss} gives a polymerase density $\rho(x)$ that is constant over the gene body.
 Carrying out the integral in \eqref{eq:nascent_density_propto} and normalizing
 to a probability density gives us:
 \begin{equation} \label{eq:p_nascent}
@@ -383,7 +383,7 @@ The two mixture components thus have distinctly different shapes: a linearly dec
 The shape of the observed intron coverage is therefore informative about the mixture coefficient $\pi$, and, through \eqref{eq:pi_rates}, about the ratio $k_\mathrm{elong} / k_\mathrm{splice}$.
 
 An illustration of the described coverage pattern is presented in the figure~\ref{fig:intron_coverage_shape}, using a total RNA-seq dataset of the K562 human cell line.
-The decrease of the coverage along the intron is clearly visible when the coverage is aggregated over many introns, while the coverage of a single intron is much noisier.
+The decrease in coverage along the intron is clearly visible when the coverage is aggregated over many introns, while the coverage of a single intron is much noisier.
 
 \begin{figure}[htbp]
 	\centering
@@ -391,7 +391,7 @@ The decrease of the coverage along the intron is clearly visible when the covera
 	\caption{Read coverage of introns in K562 cells, using a total RNA-seq dataset of
 		\citet{theencodeprojectconsortiumIntegratedEncyclopediaDNA2012} (accession
 		ENCSR000AEL, two replicates pooled).
-		The decrease of the coverage along the intron is clearly visible in the meta-coverage, while the coverage of a single intron is much noisier.
+		The decrease in coverage along the intron is clearly visible in the meta-coverage, while the coverage of a single intron is much noisier.
 		In both panels, the black line is the observed coverage, and the shaded areas are the fitted mixture \eqref{eq:mixture} of nascent introns (blue, linearly decreasing density \eqref{eq:p_nascent}) and unspliced introns (orange, uniform density \eqref{eq:p_unspliced}); $\hat{\pi}$ is the estimated fraction of reads originating from nascent introns.
 		\textbf{(A)}
 		Meta-coverage of all 166,239 protein-coding introns, containing 10.3 million reads in total.
@@ -405,7 +405,7 @@ The decrease of the coverage along the intron is clearly visible when the covera
 	\label{fig:intron_coverage_shape}
 \end{figure}
 
-We note that the same argument can be also applied to whole transcripts: the fraction of exonic
+We note that the same argument can also be applied to whole transcripts: the fraction of exonic
 reads originating from nascent transcripts is
 \begin{equation} \label{eq:pi_gene}
 	\begin{split}
@@ -414,11 +414,11 @@ reads originating from nascent transcripts is
 		                    & = \frac{\text{gene transcription time}}{\text{gene transcription time} + 2 \cdot \text{mean transcript lifetime}}
 	\end{split}
 \end{equation}
-The mature transcripts produce reads with uniform distribution of their location, while nascent transcripts produce reads with coverage decreasing over the gene body, analogously to the case of intron coverage we described above.
-However, exons may be also spliced out in alternative splicing, which affects the resulting exon coverage and complicates its use for inference.
+The mature transcripts produce reads with a uniform distribution of their location, while nascent transcripts produce reads with coverage decreasing over the gene body, analogously to the case of intron coverage we described above.
+However, exons may also be spliced out in alternative splicing, which affects the resulting exon coverage and complicates its use for inference.
 
 For most genes, the transcription time is much shorter than the mean transcript lifetime, and only a few percent of exonic reads therefore originate from nascent transcripts.
-In our inference model, we neglect the nascent transcript fraction, and assume that all exonic reads are originating from mature transcripts.
+In our inference model, we neglect the nascent transcript fraction, and assume that all exonic reads originate from mature transcripts.
 A further quantification of the effect on our inference model is provided in the section \nameref{supplementary_methods}.
 
 Finally, read coverage is also affected by technical factors, such as read mappability or GC content \citep{derrienFastComputationApplications2012, loveModelingRNAseqFragment2016}.
@@ -426,7 +426,7 @@ The observed coverage is therefore distorted in a sequence-dependent manner, so 
 As such distortions are determined by the underlying sequence, they affect all samples in the same way; we discuss their impact on our estimates in the section \nameref{supplementary_methods}.
 
 \subsection{Model Parametrization} \label{subsec:model_param}
-We will now describe parametrization of our model.
+We will now describe the parametrization of our model.
 The goal of our inference task is to estimate the changes in ratios of kinetic rates between biological conditions.
 The model is fitted on total RNA-seq data using maximum likelihood estimation, as described below.
 Throughout the paper, we write vectors and matrices in bold, and scalars in plain type.
@@ -472,7 +472,7 @@ The remaining three LFCs are obtained as their differences, for each intron $i$,
 Reversing the order of the rates in a ratio flips the sign of its LFC.
 All six ratio LFCs are therefore determined by $\boldsymbol{\alpha}$, $\boldsymbol{\beta}_i$ and $\boldsymbol{\gamma}_i$.
 
-This parametrization corresponds directly to the steady state solution derived in the section \nameref{subsec:steady_state}.
+This parametrization corresponds directly to the steady-state solution derived in the section \nameref{subsec:steady_state}.
 The mature transcript pool \eqref{eq:t_mat_ss} changes by $\mathrm{LFC}(T_{\mathrm{mature}}) = \boldsymbol{\alpha}$, which is the quantity reported by a standard differential expression analysis; the nascent pool of the intron $i$ \eqref{eq:i_nas_ss} changes by $\boldsymbol{\alpha} - \boldsymbol{\beta}_i$, and its unspliced pool \eqref{eq:i_unspliced_ss} by $\boldsymbol{\alpha} - \boldsymbol{\gamma}_i$, following \eqref{eq:lfc_init_over_elong} and \eqref{eq:lfc_init_over_splice}.
 The remaining combination $\boldsymbol{\beta}_i - \boldsymbol{\gamma}_i$ \eqref{eq:lfc_elong_over_splice} is the LFC of the ratio $k_{\mathrm{elong},i} / k_{\mathrm{splice},i}$, which determines the coverage shape of the intron $i$ through \eqref{eq:pi_rates}.
 
@@ -496,7 +496,7 @@ The predictions also utilize several nuisance parameters:
 	      the intron coverage parameter $\boldsymbol{\pi}_i$.
 \end{itemize}
 
-Beside these nuisance parameters, we also utilize the following offset terms, estimated independently of the model parameters.
+Besides these nuisance parameters, we also utilize the following offset terms, estimated independently of the model parameters.
 Both are vectors in $\mathbb{R}^{n}$, holding one value per
 sample:
 \begin{itemize}
@@ -538,7 +538,7 @@ We will now comment on the model predictions described above.
 	\item The intercept $c^{\pi}_{i}$ therefore absorbs all factors that shift the coverage shape
 	      of the intron $i$ but do not change between the conditions.
 	      Following \eqref{eq:pi_rates}, it equals $\log ( L_{\mathrm{intron},i} / 2 ) + \log ( k_{\mathrm{splice},i} / k_{\mathrm{elong},i} )$, with the rates taken in the reference condition.
-	      The intron lengths are for this reason not needed as an input of our model.
+	      The intron lengths are for this reason not needed as an input to our model.
 \end{itemize}
 
 \subsection{Model Likelihood} \label{subsec:likelihood}
@@ -577,7 +577,7 @@ We will factor the likelihood of the intron $i$ as
 \begin{equation} \label{eq:intron_factorization}
 	P(\boldsymbol{Y}^{\mathrm{cov}}_{i}) = P(\boldsymbol{y}^{\mathrm{intron}}_{i}) \, P(\boldsymbol{Y}^{\mathrm{cov}}_{i} \mid \boldsymbol{y}^{\mathrm{intron}}_{i})
 \end{equation}
-where the first factor describes the number of the intronic reads, and the second one their
+where the first factor describes the number of intronic reads, and the second one their
 positions within the intron.
 
 % TODO (supplement): how reads are reduced to points in practice - per-base coverage binned and
@@ -596,7 +596,7 @@ The three kinds of factors give the three terms of the log-likelihood, which we 
 We index the samples by $s = 1, \dots, n$ and the coverage bins by $j = 1, \dots, b$, keeping the index $i = 1, \dots, m$ of the introns.
 We write $y^{\mathrm{exon}}_{s}$ for the element of $\boldsymbol{y}^{\mathrm{exon}}$ belonging to the sample $s$, and use the same convention for the other observed and predicted quantities, so that $Y^{\mathrm{cov}}_{i,s,j}$ is the number of reads of the sample $s$ falling into the bin $j$ of the intron $i$.
 
-We model the read counts as Poisson distributed, with the means given by the predictions
+We model the read counts as Poisson-distributed, with the means given by the predictions
 \eqref{eq:pred_mu_exon} and \eqref{eq:pred_mu_intron},
 \begin{subequations}
 	\begin{align}
@@ -621,10 +621,10 @@ of the intron $i$ in the sample $s$ is therefore
 \begin{equation} \label{eq:mixture_relative}
 	p_{i,s}(x) = \pi_{i,s} \cdot 2 (1 - x) + (1 - \pi_{i,s}) = 1 + \pi_{i,s} (1 - 2x)
 \end{equation}
-The intron length cancels out, which is the same observation we made about the intercept $c^{\pi}_{i}$ in the section \nameref{subsec:model_param}: the intron lengths are not needed as an input of our model.
+The intron length cancels out, which is the same observation we made about the intercept $c^{\pi}_{i}$ in the section \nameref{subsec:model_param}: the intron lengths are not needed as an input to our model.
 
 The binning of the intron amounts to a rounding of the read locations, as we treat every read falling into the bin $j$ as located at its center $x_j$.
-Conditionally on the number of the
+Conditionally on the number of
 intronic reads, the numbers of reads in the individual bins then follow a multinomial distribution,
 whose probabilities are obtained by evaluating the density \eqref{eq:mixture_relative} at the bin
 centers and normalizing,
@@ -644,17 +644,17 @@ The log-likelihood of the gene is the sum of the three terms,
 \begin{equation} \label{eq:loglik_total}
 	\mathcal{L} = \mathcal{L}^{\mathrm{exon}} + \mathcal{L}^{\mathrm{intron}} + \mathcal{L}^{\mathrm{cov}}
 \end{equation}
-which we use for the parameter estimation and the statistical inference, as described below.
+which we use for parameter estimation and statistical inference, as described below.
 
 \subsection{Estimation and Inference} \label{subsec:estimation_inference}
 We estimate the parameters of our model by the maximum likelihood method, taking as the estimate the values of the parameters that maximize the log-likelihood \eqref{eq:loglik_total}.
 The estimated parameters are the LFCs $\boldsymbol{\alpha}$, $\boldsymbol{\beta}_i$ and $\boldsymbol{\gamma}_i$, and the intercepts $c^{\mathrm{exon}}$, $c^{\mathrm{intron}}_{i}$ and $c^{\pi}_{i}$.
 The parameters of primary interest are $\boldsymbol{\beta}_i$ and $\boldsymbol{\gamma}_i$.
-The intercepts are nuisance parameters, and $\boldsymbol{\alpha}$ is the change of the mature transcript pool, which is the quantity reported by a standard differential expression analysis.
+The intercepts are nuisance parameters, and $\boldsymbol{\alpha}$ is the change in the mature transcript pool, which is the quantity reported by a standard differential expression analysis.
 
 The offset terms $\boldsymbol{\ell}$ and $\boldsymbol{L}^{\mathrm{tx}}$ are not estimated by our model.
-We obtain them in the same way as a standard differential expression pipeline does, the library sizes by the median of ratios method \citep{andersDifferentialExpressionAnalysis2010, loveModeratedEstimationFold2014}, and the average transcript lengths from a transcript level quantification of each sample \citep{sonesonDifferentialAnalysesRNAseq2016, patroSalmonProvidesFast2017}.
-Both are estimated before the model is fitted, and are held fixed during the fitting.
+We obtain them in the same way as a standard differential expression pipeline does: the library sizes by the median-of-ratios method \citep{andersDifferentialExpressionAnalysis2010, loveModeratedEstimationFold2014}, and the average transcript lengths from a transcript-level quantification of each sample \citep{sonesonDifferentialAnalysesRNAseq2016, patroSalmonProvidesFast2017}.
+Both are estimated before the model is fitted and are held fixed during the fitting.
 
 The log-likelihood \eqref{eq:loglik_total} has no maximum in a closed form, and we therefore maximize it numerically.
 It is differentiable in all model parameters, so both the gradients used by the optimizer and the second derivatives used for the Fisher information matrix below are obtained by automatic differentiation \citep{anselPyTorch2Faster2024}.
@@ -671,7 +671,7 @@ The other terms of the likelihood do not prevent the divergence, as the predicte
 
 When the divergence does occur, the log-likelihood is flat along the diverging direction.
 The parameter combination corresponding to such a direction is not identifiable, and the Fisher information matrix is rank deficient in that direction.
-Only that direction is affected, and the other parameters may still be estimated well; a fit may for example diverge in $c^{\pi}_{i}$ and $\boldsymbol{\beta}_i$ while $\boldsymbol{\gamma}_i$ stays well behaved.
+Only that direction is affected, and the other parameters may still be estimated well; a fit may, for example, diverge in $c^{\pi}_{i}$ and $\boldsymbol{\beta}_i$ while $\boldsymbol{\gamma}_i$ stays well behaved.
 The optimizer stops at a large but finite value in practice, so the problem shows up as an ill-conditioned Fisher information matrix rather than an exactly singular one.
 A similar difficulty is known in logistic regression as the separation of data, where the maximum likelihood estimate does not exist whenever the linear predictor can separate the two classes perfectly \citep{albertExistenceMaximumLikelihood1984}.
 
@@ -686,11 +686,11 @@ Its inverse estimates the covariance matrix of the parameters, giving their stan
 The Fisher information matrix is, however, not invertible when the log-likelihood is flat in some direction, so we do not invert it directly.
 We instead obtain its rank, and use a QR decomposition with column pivoting to select a subset of the parameters whose submatrix has full rank.
 The standard errors are computed from that submatrix, while the remaining parameters are reported as non-identifiable, without a standard error or a p-value.
-The pivoting therefore provides an identifiability flag of each parameter, which we report together with the estimates.
+The pivoting therefore provides an identifiability flag for each parameter, which we report together with the estimates.
 
 Moreover, the Wald test relies on a quadratic approximation of the log-likelihood near the estimate, which may be poor when the log-likelihood is skewed or nearly flat, and its results may then differ substantially from those of the likelihood ratio test described below \citep{hauckWaldsTestApplied1977}.
 Together with the fact that the Wald test leaves some of the parameters untested, this leads us to prefer the likelihood ratio test, which we use as the default test of our implementation.
-We nevertheless compute the Wald test as well, both for the identifiability flag, and for the standard errors, which we use when setting the strength of the regularization described below.
+We nevertheless compute the Wald test as well, both for the identifiability flag and for the standard errors, which we use when setting the strength of the regularization described below.
 
 The likelihood ratio test compares the fitted model with a null model, obtained by imposing a linear restriction on its parameters.
 In our implementation, the restriction sets the tested LFC to zero, and we impose it by a reduced design matrix, obtained by removing the tested feature from the design matrix, so that the two models are nested.
@@ -704,7 +704,7 @@ freedom given by the difference between the numbers of the free parameters of th
 We obtain the p-value of the test from that distribution, and adjust the resulting p-values for multiple testing.
 The test statistic requires only the two maximized log-likelihoods, and not the Fisher information matrix, so the flat directions of the log-likelihood do not prevent us from computing it.
 
-The flat directions of the log-likelihood may drive the estimates to extreme values, and a common remedy is to regularize the model, by penalizing large values of its parameters.
+The flat directions of the log-likelihood may drive the estimates to extreme values, and a common remedy is to regularize the model by penalizing large values of its parameters.
 We use an L2
 regularization of the LFCs that these directions affect, and maximize
 \begin{equation} \label{eq:regularized_loglik}
@@ -743,7 +743,7 @@ We therefore introduce several variants of the model, which differ in how much o
 
 The gene-specific variant shares a single $\boldsymbol{\beta}$ and a single $\boldsymbol{\gamma}$ across all the introns of a gene.
 It is still fitted on one gene at a time, and the introns keep their own intercepts and their own terms of the log-likelihood.
-The estimation, the tests and the regularization proceed as described above.
+The estimation, the statistical tests, and the regularization proceed as described above.
 
 The global variant of the model shares $\boldsymbol{\beta}$ and $\boldsymbol{\gamma}$ across all the genes, which are then fitted jointly, so that one $\boldsymbol{\beta}$ and one $\boldsymbol{\gamma}$ describe the whole dataset.
 We do not regularize this variant, as its LFCs are single values, and there is therefore no collection of the estimates across the genes to fit a prior to.
@@ -765,8 +765,8 @@ Its LFC may again be specific to an intron, specific to a gene, or shared across
 \subsection{Compositional Non-identifiability} \label{subsec:compositional_nonidef}
 
 RNA-seq data are compositional \citep{quinnUnderstandingSequencingData2018}, meaning that counts describe the proportions of the RNA species within a sample, while the total number of reads of a sample is set by the sequencing run rather than by the amount of RNA in the cells.
-This is the second source of non-identifiability, in addition to structural non-identifiability discussed above, \nameref{subsec:structural_nonidef},and it is a property of the data rather than of our model.
-In a standard differential expression analysis, a change of the molecule counts shared by all genes is for this reason not identifiable, as multiplying all the counts of a sample by a factor $c \in \mathbb{R}_+$ is absorbed into the library size.
+This is the second source of non-identifiability, in addition to structural non-identifiability discussed above, and it is a property of the data rather than of our model.
+In a standard differential expression analysis, a change in the molecule counts shared by all genes is for this reason not identifiable, as multiplying all the counts of a sample by a factor $c \in \mathbb{R}_+$ is absorbed into the library size.
 Such an analysis therefore estimates an LFC of every gene relative to the other ones, with the reference given by the way in which the library sizes are estimated.
 The methods, such as the median of ratios \citep{andersDifferentialExpressionAnalysis2010}, are constructed so that this estimate is not driven by the genes whose counts do change, and the LFCs are then reported relative to the bulk of the genes.
 We will now discuss what the compositional structure of the data means for our model.
@@ -778,9 +778,9 @@ This is also the second of the two reasons, mentioned in the section \nameref{su
 The parameter $\boldsymbol{\alpha}$ is the LFC of the ratio $k_{\mathrm{init}} / k_{\mathrm{deg}}$ \eqref{eq:alpha_def}, whose $k_{\mathrm{init}}$ part, once shared by all the genes, is exactly the non-identifiable direction described above.
 A change of $k_{\mathrm{deg}}$ shared by all genes can still be captured by the parameters $\boldsymbol{\beta}$ and $\boldsymbol{\gamma}$, as described below.
 
-The intron-specific and the gene-specific variants of our model consequently inherit the assumption of a standard differential expression analysis, which for a given gene states that the read counts of the remaining genes, taken as a whole, do not change between the conditions.
-This global change may come from any of the kinetic rates, for example from a change of $k_{\mathrm{splice}}$ in a large group of genes, which moves their intronic counts.
-Global changes of kinetic rates will scale all the counts of the gene of interest are scaled by a common factor, mimicking a change of $k_{\mathrm{init}}$ of that gene.
+The intron-specific and the gene-specific variants of our model consequently inherit the assumption of a standard differential expression analysis, which, for a given gene, states that the read counts of the remaining genes, taken as a whole, do not change between the conditions.
+This global change may come from any of the kinetic rates, for example, from a change of $k_{\mathrm{splice}}$ in a large group of genes, which moves their intronic counts.
+Global changes in kinetic rates will scale all the counts of the gene of interest by a common factor, mimicking a change of $k_{\mathrm{init}}$ of that gene.
 Our model therefore absorbs the violation into $\boldsymbol{\alpha}$, the only parameter which contains $k_{\mathrm{init}}$.
 Quantities derived from $\boldsymbol{\alpha}$ are also affected by such global changes, for example $\boldsymbol{\alpha} - \boldsymbol{\beta}_i$ \eqref{eq:lfc_init_over_elong}, the LFC of the ratio $k_{\mathrm{init}} / k_{\mathrm{elong},i}$.
 The parameters $\boldsymbol{\beta}_i$ and $\boldsymbol{\gamma}_i$ are not affected, neither is their difference $\boldsymbol{\beta}_i - \boldsymbol{\gamma}_i$ \eqref{eq:lfc_elong_over_splice}, which the coverage-only variant of the section \nameref{subsec:model_variants} estimates as a parameter of its own.
@@ -789,9 +789,9 @@ The same argument as above also applies when $\boldsymbol{\beta}$ and $\boldsymb
 A change of $k_{\mathrm{deg}}$, $k_{\mathrm{elong}}$ or $k_{\mathrm{splice}}$ shared by all the genes is therefore still captured by $\boldsymbol{\beta}$ and $\boldsymbol{\gamma}$, and $k_{\mathrm{init}}$ is the only rate whose globally shared change is non-identifiable.
 
 \section{Results}
-I will apply the model on some data, e.g. ENCODE datasets of stem cell differentiation, or degron mediated protein KD.
+I will apply the model to some data, e.g., ENCODE datasets of stem cell differentiation, or degron-mediated protein KD.
 Will plot and describe the results here.
-Should mainly serve for illustration, maybe e.g. mutations known to influence elongation speed (Drosophilla and C.
+Should mainly serve for illustration, maybe e.g. mutations known to influence elongation speed (Drosophila and C.
 Elegans data, maybe human cell lines if data are available).
 
 \section{Discussion}
@@ -805,7 +805,7 @@ Discuss stuff here.
 %     substantially complicated by the read positions, so we leave this for future work.
 
 \section*{Code availability}
-An implementation of our method is available at \url{https://github.com/jkoubele/kinetics-from-total-rna}.
+An implementation of our method is available at \url{https://github.com/beyergroup/kinetics-from-total-rna}.
 
 \section*{Acknowledgments}
 This work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under Germany's Excellence Strategy – EXC 2030 – 390661388.
@@ -828,11 +828,11 @@ Implementation details, more math details, etc.
 	      specifically being slower for the first 10-15 kb and then accelerating downstream
 	      \citep{munizRNAPolymeraseII2021}.
 
-	\item Note about transcript heterogeneity: ODE (exponential decay term) assumes well-mixed pool
+	\item Note about transcript heterogeneity: ODE (exponential decay term) assumes a well-mixed pool
 	      of mature transcripts.
-	      In some experimental setting, the pool of measured transcripts is not well-mixed: for example, with nascent sequencing via EU-seq, only transcript finished recently are captured.
+	      In some experimental settings, the pool of measured transcripts is not well-mixed: for example, with nascent sequencing via EU-seq, only transcripts finished recently are captured.
 	      The mature transcripts is such pool may not be degraded exponentially.
-	      A model that capture the transcript heterogeneity, e.g. with length of polyA tail serving as transcript 'health-bar', may be more appropriate.
+	      A model that captures the transcript heterogeneity, e.g., with length of polyA tail serving as transcript 'health-bar', may be more appropriate.
 
 	\item TODO: Add computation of the steady-state solution
 
