@@ -789,18 +789,29 @@ The same argument as above also applies when $\boldsymbol{\beta}$ and $\boldsymb
 A change of $k_{\mathrm{deg}}$, $k_{\mathrm{elong}}$ or $k_{\mathrm{splice}}$ shared by all the genes is therefore still captured by $\boldsymbol{\beta}$ and $\boldsymbol{\gamma}$, and $k_{\mathrm{init}}$ is the only rate whose globally shared change is non-identifiable.
 
 \section{Results}
-We will show our method by re-analyzing 3 publicly available datasets:
-\begin{itemize}
-	\item Bentley speed mutants (dataset GSE288524 from \cite{shenasaCARSPLASHIdentifiesNascent2025}).
-	\item UPF1 degron (dataset PRJEB72541 from \cite{boehmRapidUPF1Depletion2025}).
-	\item Minor spliceosome inhibition (dataset GSE294209 from \cite{takemotoMinorSpliceosomeInhibition2026}).	
-\end{itemize}
+We will now demonstrate our method by re-analyzing three publicly available total RNA-seq datasets.
+In each of them, the perturbation is expected to change mainly one of the rates $k_{\mathrm{elong}}$, $k_{\mathrm{splice}}$ and $k_{\mathrm{deg}}$, in a known direction, which allows us to check whether our estimates change in the expected way.
+
+The first dataset, which we will refer to as \emph{slow Pol II}, comes from HEK293 cell lines in which the endogenous RNA polymerase II was inhibited by $\alpha$-amanitin, while the cells expressed a form of Rpb1, the largest subunit of the polymerase, carrying a mutation that makes it resistant to $\alpha$-amanitin \citep{shenasaCARSPLASHIdentifiesNascent2025}.
+In one of the cell lines, Rpb1 also carries the R749H mutation, which lowers the elongation rate of the polymerase \citep{fongPremRNASplicingFacilitated2014}, and we compare it with the cell line without this additional mutation, which we will refer to as wild-type (WT).
+
+The second dataset, \emph{UPF1 degron}, comes from HCT116 cells in which UPF1, the central factor of nonsense-mediated mRNA decay (NMD), was depleted by an auxin-inducible degron for 12 or 48 hours, and compares them with the parental cell line \citep{boehmRapidUPF1Depletion2025}.
+UPF1 depletion stabilizes the transcripts targeted by NMD, so we expect $k_{\mathrm{deg}}$ to decrease for these transcripts, and the same study also measured the changes of RNA stability by SLAM-seq, which we can compare our estimates with.
+
+The third dataset, \emph{minor spliceosome inhibition}, comes from whole testes of 14-day-old mice \citep{takemotoMinorSpliceosomeInhibition2026}.
+It compares control mice with mice in which \textit{Rnu11}, the gene encoding the U11 snRNA of the minor spliceosome, was ablated in the germ cells.
+The minor spliceosome removes the U12-type introns, which make up less than 1\% of all introns, and we therefore expect $k_{\mathrm{splice}}$ to decrease in these introns only.
+
+We first summarize the estimates of the global model for all three datasets in Figure~\ref{fig:global_model_results}, and then discuss each dataset in turn.
 
 
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[width=1.0\textwidth]{figures/global_model_results.pdf}
-	\caption{Global model results. Some figure description, e.g. legend for */**/*** symbols here.} \label{fig:global_model_results}
+	\caption{Estimates of the global model for the three datasets.
+		Each column shows the LFC of one ratio of kinetic rates, on the $\log_2$ scale, and each row shows one contrast between two conditions of a dataset.
+		The points are the maximum likelihood estimates, and the error bars are 95\% confidence intervals obtained from a delete-one-sample jackknife.
+		The symbols next to the error bars give the p-value of a t-test based on the jackknife standard error (* $p < 0.05$, ** $p < 0.01$, *** $p < 0.001$, n.s.\ $p \geq 0.05$), and the estimates with $p < 0.05$ are shown in blue.} \label{fig:global_model_results}
 \end{figure}
 
 \subsection{Bentley speed mutants}
@@ -836,6 +847,10 @@ Discuss stuff here.
 
 \section*{Code availability}
 An implementation of our method is available at \url{https://github.com/beyergroup/kinetics-from-total-rna}.
+
+\section*{Data availability}
+No new data were generated in this study.
+We re-analyzed the following publicly available datasets: slow Pol II (GEO accession GSE288524, \citealp{shenasaCARSPLASHIdentifiesNascent2025}), UPF1 degron (ENA accession PRJEB72541, \citealp{boehmRapidUPF1Depletion2025}) and minor spliceosome inhibition (GEO accession GSE294209, \citealp{takemotoMinorSpliceosomeInhibition2026}).
 
 \section*{Acknowledgments}
 This work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under Germany's Excellence Strategy – EXC 2030 – 390661388.
