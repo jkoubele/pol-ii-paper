@@ -789,20 +789,50 @@ The same argument as above also applies when $\boldsymbol{\beta}$ and $\boldsymb
 A change of $k_{\mathrm{deg}}$, $k_{\mathrm{elong}}$ or $k_{\mathrm{splice}}$ shared by all the genes is therefore still captured by $\boldsymbol{\beta}$ and $\boldsymbol{\gamma}$, and $k_{\mathrm{init}}$ is the only rate whose globally shared change is non-identifiable.
 
 \section{Results}
-I will apply the model to some data, e.g., ENCODE datasets of stem cell differentiation, or degron-mediated protein KD.
-Will plot and describe the results here.
-Should mainly serve for illustration, maybe e.g. mutations known to influence elongation speed (Drosophila and C.
-Elegans data, maybe human cell lines if data are available).
+We will show our method by re-analyzing 3 publicly available datasets:
+\begin{itemize}
+	\item Bentley speed mutants (dataset GSE288524 from \cite{shenasaCARSPLASHIdentifiesNascent2025}).
+	\item UPF1 degron (dataset PRJEB72541 from \cite{boehmRapidUPF1Depletion2025}).
+	\item Minor spliceosome inhibition (dataset GSE294209 from \cite{takemotoMinorSpliceosomeInhibition2026}).	
+\end{itemize}
+
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=1.0\textwidth]{figures/global_model_results.pdf}
+	\caption{Global model results. Some figure description, e.g. legend for */**/*** symbols here.} \label{fig:global_model_results}
+\end{figure}
+
+\subsection{Bentley speed mutants}
+\begin{itemize}
+	\item Paper \citep{fongPremRNASplicingFacilitated2014} used GRO-seq with DRB inhibition to measure elongation speed, estimating it 1.7 kb/min for WT and 0.5 kb/min for slow mutant, giving $k_{\mathrm{elong}}$ L2FC of -1.77.
+	\item Our global model (figure~\ref{fig:global_model_results}) gives negative and significant estimate for both $\mathrm{LFC}(k_{\mathrm{elong}} / k_{\mathrm{deg}}) =-0.31$ and $\mathrm{LFC}(k_{\mathrm{elong}} / k_{\mathrm{splice}}) =-0.55$.
+	\item There are some differences between our method and the GRO-seq with DRB, which can at least partially explain the different estimated LFCs:
+	\begin{itemize}
+		\item The max time point in \cite{fongPremRNASplicingFacilitated2014} was 20 min, so the transcribed distances were about 34kb for WT and 10kb for slow mutants. It was reported that elongation of the first 10-15kb of gene is generaly slower, so the effect of slow mutation may be overestimated. (Add some citation for the 10-15kb claim, preferably from Bentley lab / closely related to the mutants work, or DRB based methods).  On the other hand, our method is steady state over all introns.
+		\item The DRB for 3h may have some secondary effect, while our method measure more or less homeostatic condition. (Hm, the point above is probably sufficient, resp. we may somehow merge these two together).
+	\end{itemize}
+	\item Not sure what to say about the positive and significant $\mathrm{LFC}(k_{\mathrm{splice}} / k_{\mathrm{deg}})$, at least the effect size is smaller than the ratios with $k_{\mathrm{elong}}$. Also not sure if/how to say anything about the results of gene-level or intron-level models. 
+\end{itemize}
+
+\subsection{UPF1 degron}
+
+\begin{itemize}
+	\item Not much sure about the global model results (i.e. not sure how to comment on them).
+	\item Some correlation / analysis of the published $k_{\mathrm{deg}}$ from pulse-label experiment (correlated on gene-level model estimates for ratios containing $k_{\mathrm{deg}}$).
+\end{itemize}
+
+\subsection{Minor spliceosome inhibition}
+\begin{itemize}
+	\item No significant results on global model. This is expected, as minor spliceosome splice out less than $1\%$ of introns.
+	\item Some enrichment analysis of the intron-level model for ratios containing $k_{\mathrm{splice}}$.
+\end{itemize}
+
+
+
 
 \section{Discussion}
 Discuss stuff here.
-
-% TODO (Poisson vs. negative binomial): we model the counts as Poisson, not negative binomial.
-% Points to make here rather than in the methods:
-%   - alpha is a nuisance parameter in our model; readers interested in the LFC of expression
-%     itself should use DESeq2 or a similar tool, which models the overdispersion.
-%   - the model could be extended to a negative binomial likelihood, but the estimation is already
-%     substantially complicated by the read positions, so we leave this for future work.
 
 \section*{Code availability}
 An implementation of our method is available at \url{https://github.com/beyergroup/kinetics-from-total-rna}.
