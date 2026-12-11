@@ -328,6 +328,23 @@
   file = {/home/jakub/Zotero/storage/NMWBDFIE/Love et al. - 2014 - Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2.pdf}
 }
 
+@article{maslonSlowTranscriptionRate2019,
+  title = {A Slow Transcription Rate Causes Embryonic Lethality and Perturbs Kinetic Coupling of Neuronal Genes},
+  author = {Maslon, Magdalena M and Braunschweig, Ulrich and Aitken, Stuart and Mann, Abigail R and Kilanowski, Fiona and Hunter, Chris J and Blencowe, Benjamin J and Kornblihtt, Alberto R and Adams, Ian R and C{\'a}ceres, Javier F},
+  year = 2019,
+  month = may,
+  journal = {The EMBO Journal},
+  volume = {38},
+  number = {9},
+  pages = {EMBJ2018101244},
+  issn = {0261-4189, 1460-2075},
+  doi = {10.15252/embj.2018101244},
+  urldate = {2026-12-10},
+  abstract = {Abstract                            The rate of RNA polymerase II (RNAPII) elongation has an important role in the control of alternative splicing (AS); however, the               in~vivo               consequences of an altered elongation rate are unknown. Here, we generated mouse embryonic stem cells (ESCs) knocked in for a slow elongating form of RNAPII. We show that a reduced transcriptional elongation rate results in early embryonic lethality in mice. Focusing on neuronal differentiation as a model, we observed that slow elongation impairs development of the neural lineage from ESCs, which is accompanied by changes in AS and in gene expression along this pathway. In particular, we found a crucial role for RNAPII elongation rate in transcription and splicing of long neuronal genes involved in synapse signaling. The impact of the kinetic coupling of RNAPII elongation rate with AS is greater in ESC-differentiated neurons than in pluripotent cells. Our results demonstrate the requirement for an appropriate transcriptional elongation rate to ensure proper gene expression and to regulate AS during development.},
+  langid = {english},
+  file = {/home/jakub/Zotero/storage/F4MIJU2P/Maslon et al. - 2019 - A slow transcription rate causes embryonic lethality and perturbs kinetic coupling of neuronal genes.pdf}
+}
+
 @article{mullerNuclearExportLimiting2024,
   title = {Nuclear Export Is a Limiting Factor in Eukaryotic {{mRNA}} Metabolism},
   author = {M{\"u}ller, Jason M. and Moos, Katharina and Baar, Till and Maier, Kerstin C. and Zumer, Kristina and Tresch, Achim},
@@ -362,6 +379,23 @@
   copyright = {http://creativecommons.org/licenses/by-nc-nd/4.0/},
   langid = {english},
   file = {/home/jakub/Zotero/storage/VHIP4BDX/Muniz et al. - 2021 - RNA polymerase II speed a key player in controlling and adapting transcriptome composition.pdf}
+}
+
+@article{olthofTaxonomyIntronsEvolution2024,
+  title = {Taxonomy of Introns and the Evolution of Minor Introns},
+  author = {Olthof, Anouk~M and Schwoerer, Charles~F and Girardini, Kaitlin~N and Weber, Audrey~L and Doggett, Karen and Mieruszynski, Stephen and Heath, Joan~K and Moore, Timothy~E and Biran, Jakob and Kanadia, Rahul~N},
+  year = 2024,
+  month = aug,
+  journal = {Nucleic Acids Research},
+  volume = {52},
+  number = {15},
+  pages = {9247--9266},
+  issn = {0305-1048, 1362-4962},
+  doi = {10.1093/nar/gkae550},
+  urldate = {2026-12-11},
+  abstract = {Abstract             Classification of introns, which is crucial to understanding their evolution and splicing, has historically been binary and has resulted in the naming of major and minor introns that are spliced by their namesake spliceosome. However, a broad range of intron consensus sequences exist, leading us to here reclassify introns as minor, minor-like, hybrid, major-like, major~and non-canonical introns in 263 species across six eukaryotic supergroups. Through intron orthology analysis, we discovered that minor-like introns are a transitory node for intron conversion across evolution. Despite close resemblance of their consensus sequences to minor introns, these introns possess an AG dinucleotide at the --1 and --2 position of the 5{$\prime$} splice site, a salient feature of major introns. Through combined analysis of CoLa-seq, CLIP-seq for major and minor spliceosome components, and RNAseq from samples in which the minor spliceosome is inhibited we found that minor-like introns are also an intermediate class from a splicing mechanism perspective. Importantly, this analysis has provided insight into the sequence elements that have evolved to make minor-like introns amenable to recognition by both minor and major spliceosome components. We hope that this revised intron classification provides a new framework to study intron evolution and splicing.},
+  copyright = {https://creativecommons.org/licenses/by-nc/4.0/},
+  langid = {english}
 }
 
 @article{patroSalmonProvidesFast2017,
@@ -559,4 +593,24 @@
   archiveprefix = {Bioinformatics},
   copyright = {http://creativecommons.org/licenses/by-nc-nd/4.0/},
   langid = {english}
+}
+
+@article{zhuHeavytailedPriorDistributions2019,
+  title = {Heavy-Tailed Prior Distributions for Sequence Count Data: Removing the Noise and Preserving Large Differences},
+  shorttitle = {Heavy-Tailed Prior Distributions for Sequence Count Data},
+  author = {Zhu, Anqi and Ibrahim, Joseph G and Love, Michael I},
+  editor = {Stegle, Oliver},
+  year = 2019,
+  month = jun,
+  journal = {Bioinformatics},
+  volume = {35},
+  number = {12},
+  pages = {2084--2092},
+  issn = {1367-4803, 1367-4811},
+  doi = {10.1093/bioinformatics/bty895},
+  urldate = {2026-12-11},
+  abstract = {Abstract                            Motivation               In RNA-seq differential expression analysis, investigators aim to detect those genes with changes in expression level across conditions, despite technical and biological variability in the observations. A common task is to accurately estimate the effect size, often in terms of a logarithmic fold change (LFC).                                         Results               When the read counts are low or highly variable, the maximum likelihood estimates for the LFCs has high variance, leading to large estimates not representative of true differences, and poor ranking of genes by effect size. One approach is to introduce filtering thresholds and pseudocounts to exclude or moderate estimated LFCs. Filtering may result in a loss of genes from the analysis with true differences in expression, while pseudocounts provide a limited solution that must be adapted per dataset. Here, we propose the use of a heavy-tailed Cauchy prior distribution for effect sizes, which avoids the use of filter thresholds or pseudocounts. The proposed method, Approximate Posterior Estimation for generalized linear model, apeglm, has lower bias than previously proposed shrinkage estimators, while still reducing variance for those genes with little information for statistical inference.                                         Availability and implementation               The apeglm package is available as an R/Bioconductor package at https://bioconductor.org/packages/apeglm, and the methods can be called from within the DESeq2 software.                                         Supplementary information               Supplementary data are available at Bioinformatics online.},
+  copyright = {http://creativecommons.org/licenses/by-nc/4.0/},
+  langid = {english},
+  file = {/home/jakub/Zotero/storage/ZS4MFEXS/Zhu et al. - 2019 - Heavy-tailed prior distributions for sequence count data removing the noise and preserving large di.pdf}
 }

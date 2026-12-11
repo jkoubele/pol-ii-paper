@@ -792,7 +792,7 @@ A change of $k_{\mathrm{deg}}$, $k_{\mathrm{elong}}$ or $k_{\mathrm{splice}}$ sh
 We will now demonstrate our method by re-analyzing three publicly available total RNA-seq datasets.
 In each of them, the perturbation is expected to change mainly one of the rates $k_{\mathrm{elong}}$, $k_{\mathrm{splice}}$ and $k_{\mathrm{deg}}$, in a known direction, which allows us to check whether our estimates change in the expected way.
 
-The first dataset, which we will refer to as \emph{slow Pol II}, comes from HEK293 cell lines in which the endogenous RNA polymerase II was inhibited by $\alpha$-amanitin, while the cells expressed a form of Rpb1, the largest subunit of the polymerase, carrying a mutation that makes it resistant to $\alpha$-amanitin \citep{shenasaCARSPLASHIdentifiesNascent2025}.
+The first dataset, which we will refer to as \emph{slow Pol II}, comes from HEK293 cell lines in which the endogenous RNA polymerase II (Pol II) was inhibited by $\alpha$-amanitin, while the cells expressed a form of Rpb1, the largest subunit of the polymerase, carrying a mutation that makes it resistant to $\alpha$-amanitin \citep{shenasaCARSPLASHIdentifiesNascent2025}.
 In one of the cell lines, Rpb1 also carries the R749H mutation, which lowers the elongation rate of the polymerase \citep{fongPremRNASplicingFacilitated2014}, and we compare it with the cell line without this additional mutation, which we will refer to as wild-type (WT).
 
 The second dataset, \emph{UPF1 degron}, comes from HCT116 cells in which UPF1, the central factor of nonsense-mediated mRNA decay (NMD), was depleted by an auxin-inducible degron for 12 or 48 hours, and compares them with the parental cell line \citep{boehmRapidUPF1Depletion2025}.
@@ -800,10 +800,7 @@ UPF1 depletion stabilizes the transcripts targeted by NMD, so we expect $k_{\mat
 
 The third dataset, \emph{minor spliceosome inhibition}, comes from whole testes of 14-day-old mice \citep{takemotoMinorSpliceosomeInhibition2026}.
 It compares control mice with mice in which \textit{Rnu11}, the gene encoding the U11 snRNA of the minor spliceosome, was ablated in the germ cells.
-The minor spliceosome removes the U12-type introns, which make up less than 1\% of all introns, and we therefore expect $k_{\mathrm{splice}}$ to decrease in these introns only.
-
-We first summarize the estimates of the global model for all three datasets in Figure~\ref{fig:global_model_results}, and then discuss each dataset in turn.
-
+The minor spliceosome removes the minor (U12-type) introns, which make up less than 1\% of all introns, and we therefore expect $k_{\mathrm{splice}}$ to decrease in these introns only.
 
 \begin{figure}[htbp]
 	\centering
@@ -814,17 +811,20 @@ We first summarize the estimates of the global model for all three datasets in F
 		The symbols next to the error bars give the p-value of a t-test based on the jackknife standard error (* $p < 0.05$, ** $p < 0.01$, *** $p < 0.001$, n.s.\ $p \geq 0.05$), and the estimates with $p < 0.05$ are shown in blue.} \label{fig:global_model_results}
 \end{figure}
 
-\subsection{Bentley speed mutants}
-\begin{itemize}
-	\item Paper \citep{fongPremRNASplicingFacilitated2014} used GRO-seq with DRB inhibition to measure elongation speed, estimating it 1.7 kb/min for WT and 0.5 kb/min for slow mutant, giving $k_{\mathrm{elong}}$ L2FC of -1.77.
-	\item Our global model (figure~\ref{fig:global_model_results}) gives negative and significant estimate for both $\mathrm{LFC}(k_{\mathrm{elong}} / k_{\mathrm{deg}}) =-0.31$ and $\mathrm{LFC}(k_{\mathrm{elong}} / k_{\mathrm{splice}}) =-0.55$.
-	\item There are some differences between our method and the GRO-seq with DRB, which can at least partially explain the different estimated LFCs:
-	\begin{itemize}
-		\item The max time point in \cite{fongPremRNASplicingFacilitated2014} was 20 min, so the transcribed distances were about 34kb for WT and 10kb for slow mutants. It was reported that elongation of the first 10-15kb of gene is generaly slower, so the effect of slow mutation may be overestimated. (Add some citation for the 10-15kb claim, preferably from Bentley lab / closely related to the mutants work, or DRB based methods).  On the other hand, our method is steady state over all introns.
-		\item The DRB for 3h may have some secondary effect, while our method measure more or less homeostatic condition. (Hm, the point above is probably sufficient, resp. we may somehow merge these two together).
-	\end{itemize}
-	\item Not sure what to say about the positive and significant $\mathrm{LFC}(k_{\mathrm{splice}} / k_{\mathrm{deg}})$, at least the effect size is smaller than the ratios with $k_{\mathrm{elong}}$. Also not sure if/how to say anything about the results of gene-level or intron-level models. 
-\end{itemize}
+\subsection{Slow Pol II}
+Our global model estimates that the R749H mutation decreases both $k_{\mathrm{elong}} / k_{\mathrm{deg}}$ and $k_{\mathrm{elong}} / k_{\mathrm{splice}}$ (Figure~\ref{fig:global_model_results}), with LFCs of $-0.31$ and $-0.55$, respectively (here and below, we report LFCs on the $\log_2$ scale).
+The direction of this change agrees with \citet{fongPremRNASplicingFacilitated2014}, who measured the elongation rate in the same cell lines by sequencing nascent RNA (GRO-seq) after washing out DRB, a drug that reversibly blocks the release of Pol II from promoter-proximal pausing.
+They estimated it as 1.7~kb/min for WT and 0.5~kb/min for R749H, which corresponds to an LFC of $-1.77$, so our estimates of the effect size are considerably smaller.
+As our estimates are LFCs of ratios of rates, they would equal the LFC of $k_{\mathrm{elong}}$ only if $k_{\mathrm{deg}}$ or $k_{\mathrm{splice}}$, respectively, did not change.
+
+The difference from \citet{fongPremRNASplicingFacilitated2014} may at least partially come from what the two approaches measure.
+They measured the positions of the polymerases 10 and 20 minutes after washing out DRB, and by the later time point, they had transcribed about 34~kb in WT and about 10~kb in R749H.
+Elongation is generally slower in the first 10--15~kb of genes and accelerates further downstream \citep{jonkersGenomewideDynamicsPol2014, munizRNAPolymeraseII2021}, so the R749H polymerases remained in this slower region during the whole measurement, while the WT polymerases went beyond it.
+These rates also describe the first wave of polymerases after a 3-hour transcription block, which may have secondary effects, whereas our estimates describe cells at steady state and are obtained jointly from all introns.
+In a different system, mouse embryonic stem cells with R749H introduced into the endogenous gene, \citet{maslonSlowTranscriptionRate2019} measured a smaller effect of the mutation, with an LFC of $-0.46$.
+
+The global model also estimates a smaller, positive LFC of $k_{\mathrm{splice}} / k_{\mathrm{deg}}$, equal to $0.24$ (jackknife $p = 0.015$), which is exactly the difference between the LFCs of the two ratios containing $k_{\mathrm{elong}}$.
+We have no independent measurement of $k_{\mathrm{splice}}$ or $k_{\mathrm{deg}}$ in this dataset to compare this estimate with.
 
 \subsection{UPF1 degron}
 
@@ -834,10 +834,51 @@ We first summarize the estimates of the global model for all three datasets in F
 \end{itemize}
 
 \subsection{Minor spliceosome inhibition}
-\begin{itemize}
-	\item No significant results on global model. This is expected, as minor spliceosome splice out less than $1\%$ of introns.
-	\item Some enrichment analysis of the intron-level model for ratios containing $k_{\mathrm{splice}}$.
-\end{itemize}
+None of the three ratios of kinetic rates estimated by the global model changes significantly (Figure~\ref{fig:global_model_results}).
+This is expected, since the global model estimates one LFC shared by all introns, while the loss of the U11 snRNA should affect only the minor introns, which are spliced by the minor spliceosome.
+We obtained the minor introns from the Minor Intron Database, which classifies introns by their splice site and branch point sequences \citep{olthofTaxonomyIntronsEvolution2024}, and matched them to our intron annotation (see the section \nameref{supplementary_methods}).
+Of the 75{,}694 introns in our intron-level model, only 234 are minor introns, so a change confined to them has a negligible effect on the global model.
+
+We therefore analyzed the minor introns with the intron-level model (Figure~\ref{fig:minor_intron_results}), using the LFCs estimated without the regularization, which here would shrink the change in the minor introns almost entirely to zero, as we discuss below.
+As a control, we used the major introns of the genes that contain at least one minor intron, so that the comparison is not affected by changes acting on whole genes, such as changes of their expression.
+Using all major introns as the control instead gives very similar results (see the section \nameref{supplementary_methods}).
+
+We compared the minor and major introns for each of the five ratios of kinetic rates that the intron-level model estimates per intron (Figure~\ref{fig:minor_intron_results}B), starting with $k_{\mathrm{splice}} / k_{\mathrm{deg}}$ (Figure~\ref{fig:minor_intron_results}A).
+The model estimates a decrease of $k_{\mathrm{splice}} / k_{\mathrm{deg}}$ in the minor introns, with a median LFC of $-0.39$, compared to a median close to zero in the major introns, and the LFCs of the two groups differ significantly (two-sided Mann--Whitney test, $p = 8 \times 10^{-24}$).
+The decrease is significant (FDR $< 0.05$) in 7\% of the minor introns but only in 0.6\% of the major ones, and this enrichment in the minor introns is significant (one-sided Fisher's exact test, $p = 5 \times 10^{-10}$).
+No minor intron shows a significant increase.
+The ratio $k_{\mathrm{splice}} / k_{\mathrm{init}}$ shows a similar decrease, which follows from how the intron-level model is parametrized.
+It estimates the LFC of $k_{\mathrm{init}} / k_{\mathrm{deg}}$ once per gene, so the LFC of $k_{\mathrm{splice}} / k_{\mathrm{init}}$ of each intron equals its LFC of $k_{\mathrm{splice}} / k_{\mathrm{deg}}$ minus the LFC of $k_{\mathrm{init}} / k_{\mathrm{deg}}$ of its gene.
+For two introns of the same gene, the difference between their LFCs is therefore the same for both ratios.
+The third ratio containing $k_{\mathrm{splice}}$, $k_{\mathrm{splice}} / k_{\mathrm{elong}}$, which is estimated from the coverage shape, is also lower in the minor introns, but the difference from the major introns is not significant ($p = 0.17$).
+The ratios containing $k_{\mathrm{elong}}$ are generally estimated less precisely than the other ratios, as $k_{\mathrm{elong}}$ enters the model only through the reads of the nascent introns, which make up only about 18\% of the intronic reads in this dataset.
+Their LFCs are therefore more widely spread in both groups (Figure~\ref{fig:minor_intron_results}B).
+The two ratios that do not contain $k_{\mathrm{splice}}$ do not differ significantly between the minor and major introns.
+The significant changes are therefore confined to the ratios containing $k_{\mathrm{splice}}$, which is consistent with slower splicing of the minor introns.
+This agrees with \citet{takemotoMinorSpliceosomeInhibition2026}, who measured intron retention in the same dataset, and found it increased in the minor introns but not in the major ones.
+In our model, intron retention and slower splicing have the same effect, as $k_{\mathrm{splice}}$ is the inverse of the mean time that an intron remains unspliced, and an intron retained in a fraction of the transcripts remains unspliced until the transcript is degraded.
+
+We used the unregularized LFCs in this analysis, although we otherwise consider the regularized LFCs the default readout of our model.
+In general, the regularization removes much of the noise from the estimates of introns or genes with few reads.
+Its prior is fitted to the estimates of all introns, so it describes how the LFCs are distributed across the whole dataset, which works well when a perturbation affects many introns.
+Here, however, the change is confined to the minor introns, which make up only a small fraction of all introns, so the prior is narrow, and it shrinks the LFCs of the minor introns as if they were noise.
+Their regularized LFCs of $k_{\mathrm{splice}} / k_{\mathrm{deg}}$ are close to zero, with a median of $-0.02$ compared to $-0.39$ without the regularization.
+The same limitation of a normal prior is known from differential expression analysis \citep{zhuHeavytailedPriorDistributions2019}.
+When most genes change little and only a few change strongly, a normal prior cannot describe both at once.
+\citet{zhuHeavytailedPriorDistributions2019} therefore replaced it by a prior with heavier tails, which shrinks small LFCs about as strongly as the normal prior, but leaves large ones nearly unchanged.
+The p-values are not affected by the regularization, as they are obtained from the unregularized fit.
+With the normal prior that we use, we therefore recommend the unregularized LFCs together with the p-values when a perturbation is expected to affect only a small fraction of the introns or genes, as here.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=1.0\textwidth]{figures/minor_intron_results.pdf}
+	\caption{Estimates of the intron-level model for the minor spliceosome inhibition dataset, comparing the minor introns (green) with the major introns of the genes that contain at least one minor intron (grey).
+		(A) Volcano plot of the LFC of $k_{\mathrm{splice}} / k_{\mathrm{deg}}$, with one point per intron and the p-values from the Wald test.
+		The dark points are significant (Benjamini--Hochberg FDR $< 0.05$, computed over all tested introns), and the introns with an LFC beyond the plotted range are shown as triangles at its edge.
+		(B) Distributions of the LFCs of the five ratios of kinetic rates that the model estimates per intron, with the p-values of the two-sided Mann--Whitney test between the minor and major introns.
+		The boxes show the quartiles, and the whiskers extend to 1.5 times the interquartile range.
+		The LFCs are on the $\log_2$ scale and estimated without the regularization.} \label{fig:minor_intron_results}
+\end{figure}
 
 
 
