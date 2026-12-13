@@ -120,6 +120,7 @@ Here we briefly review methods most relevant to our approach; for a more compreh
 
 We will now describe a simple dynamical model of RNA metabolism.
 For a more thorough description of the model and its assumptions, please see the section \nameref{supplementary_methods}.
+% TODO (supplement): S1, full description of the model and its assumptions.
 
 Mathematically, the model couples a transport partial differential equation (PDE) for the spatial density of elongating polymerases along the gene with a small set of ordinary differential equations (ODEs) for the abundances of completed (mature) transcripts and unspliced introns.
 
@@ -260,6 +261,7 @@ Since total RNA-seq provides only a single snapshot in time, our inference model
 
 To obtain the steady-state solution, we set time derivatives of all variables to zero.
 The full derivation is provided in the \nameref{supplementary_methods}.
+% TODO (supplement): S1, derivation of the steady-state solution.
 We obtain the following solution:
 \begin{tcolorbox}[
 		colback=white, colframe=black, boxrule=0.4pt, arc=1pt,
@@ -297,6 +299,7 @@ Consequently, observing these steady-state quantities is informative about ratio
 
 This type of non-identifiability is common in dynamical models of RNA metabolism \citep{furlanDynamicsTranscriptionalPosttranscriptional2021}, rather than being a special property of our model.
 We illustrate it here using a general ODE system; a more general treatment, which also covers the PDE formulation, is provided in the section \nameref{supplementary_methods}.
+% TODO (supplement): S1, structural non-identifiability for the coupled PDE-ODE model.
 Consider an autonomous dynamical system with state vector $\boldsymbol{x}$ and dynamics
 \begin{equation} \label{eq:autonomous_ode}
 	\frac{d\boldsymbol{x}}{dt} = f(\boldsymbol{x}).
@@ -420,10 +423,12 @@ However, exons may also be spliced out in alternative splicing, which affects th
 For most genes, the transcription time is much shorter than the mean transcript lifetime, and only a few percent of exonic reads therefore originate from nascent transcripts.
 In our inference model, we neglect the nascent transcript fraction, and assume that all exonic reads originate from mature transcripts.
 A further quantification of the effect on our inference model is provided in the section \nameref{supplementary_methods}.
+% TODO (supplement): S2, quantification of the effect of the coverage distortions.
 
 Finally, read coverage is also affected by technical factors, such as read mappability or GC content \citep{derrienFastComputationApplications2012, loveModelingRNAseqFragment2016}.
 The observed coverage is therefore distorted in a sequence-dependent manner, so that the location distributions derived above are only approximate.
 As such distortions are determined by the underlying sequence, they affect all samples in the same way; we discuss their impact on our estimates in the section \nameref{supplementary_methods}.
+% TODO (supplement): S2, impact of the sequence-dependent distortions on the estimates.
 
 \subsection{Model Parametrization} \label{subsec:model_param}
 We will now describe the parametrization of our model.
@@ -837,11 +842,25 @@ We have no independent measurement of $k_{\mathrm{splice}}$ or $k_{\mathrm{deg}}
 None of the three ratios of kinetic rates estimated by the global model changes significantly (Figure~\ref{fig:global_model_results}).
 This is expected, since the global model estimates one LFC shared by all introns, while the loss of the U11 snRNA should affect only the minor introns, which are spliced by the minor spliceosome.
 We obtained the minor introns from the Minor Intron Database, which classifies introns by their splice site and branch point sequences \citep{olthofTaxonomyIntronsEvolution2024}, and matched them to our intron annotation (see the section \nameref{supplementary_methods}).
+% TODO (supplement): S4, MIDB matching and how many minor introns are lost at each step.
 Of the 75{,}694 introns in our intron-level model, only 234 are minor introns, so a change confined to them has a negligible effect on the global model.
 
 We therefore analyzed the minor introns with the intron-level model (Figure~\ref{fig:minor_intron_results}), using the LFCs estimated without the regularization, which here would shrink the change in the minor introns almost entirely to zero, as we discuss below.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=1.0\textwidth]{figures/minor_intron_results.pdf}
+	\caption{Estimates of the intron-level model for the minor spliceosome inhibition dataset, comparing the minor introns (green) with the major introns of the genes that contain at least one minor intron (grey).
+		(A) Volcano plot of the LFC of $k_{\mathrm{splice}} / k_{\mathrm{deg}}$, with one point per intron and the p-values from the Wald test.
+		The dark points are significant (Benjamini--Hochberg FDR $< 0.05$, computed over all tested introns), and the introns with an LFC beyond the plotted range are shown as triangles at its edge.
+		(B) Distributions of the LFCs of the five ratios of kinetic rates that the model estimates per intron, with the p-values of the two-sided Mann--Whitney test between the minor and major introns.
+		The boxes show the quartiles, and the whiskers extend to 1.5 times the interquartile range.
+		The LFCs are on the $\log_2$ scale and estimated without the regularization.} \label{fig:minor_intron_results}
+\end{figure}
+
 As a control, we used the major introns of the genes that contain at least one minor intron, so that the comparison is not affected by changes acting on whole genes, such as changes of their expression.
 Using all major introns as the control instead gives very similar results (see the section \nameref{supplementary_methods}).
+% TODO (supplement): S4, comparison with all major introns as the control.
 
 We compared the minor and major introns for each of the five ratios of kinetic rates that the intron-level model estimates per intron (Figure~\ref{fig:minor_intron_results}B), starting with $k_{\mathrm{splice}} / k_{\mathrm{deg}}$ (Figure~\ref{fig:minor_intron_results}A).
 The model estimates a decrease of $k_{\mathrm{splice}} / k_{\mathrm{deg}}$ in the minor introns, with a median LFC of $-0.39$, compared to a median close to zero in the major introns, and the LFCs of the two groups differ significantly (two-sided Mann--Whitney test, $p = 8 \times 10^{-24}$).
@@ -869,16 +888,7 @@ When most genes change little and only a few change strongly, a normal prior can
 The p-values are not affected by the regularization, as they are obtained from the unregularized fit.
 With the normal prior that we use, we therefore recommend the unregularized LFCs together with the p-values when a perturbation is expected to affect only a small fraction of the introns or genes, as here.
 
-\begin{figure}[htbp]
-	\centering
-	\includegraphics[width=1.0\textwidth]{figures/minor_intron_results.pdf}
-	\caption{Estimates of the intron-level model for the minor spliceosome inhibition dataset, comparing the minor introns (green) with the major introns of the genes that contain at least one minor intron (grey).
-		(A) Volcano plot of the LFC of $k_{\mathrm{splice}} / k_{\mathrm{deg}}$, with one point per intron and the p-values from the Wald test.
-		The dark points are significant (Benjamini--Hochberg FDR $< 0.05$, computed over all tested introns), and the introns with an LFC beyond the plotted range are shown as triangles at its edge.
-		(B) Distributions of the LFCs of the five ratios of kinetic rates that the model estimates per intron, with the p-values of the two-sided Mann--Whitney test between the minor and major introns.
-		The boxes show the quartiles, and the whiskers extend to 1.5 times the interquartile range.
-		The LFCs are on the $\log_2$ scale and estimated without the regularization.} \label{fig:minor_intron_results}
-\end{figure}
+
 
 
 
@@ -902,10 +912,24 @@ Illustrations were created with BioRender.com.
 
 \newpage
 
-\section*{Supplementary Methods} \label{supplementary_methods}
-Implementation details, more math details, etc.
+\section*{Supplementary Information} \label{supplementary_methods}
 
-\subsection*{Dynamic Model}
+% Sections, figures, tables and equations of the Supplementary Information are numbered S1, S2, ...
+% The \theH... commands give hyperref distinct anchors, as the counters restart from zero.
+\setcounter{section}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theHsection}{S\arabic{section}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+\renewcommand{\theHtable}{S\arabic{table}}
+\renewcommand{\theHequation}{S\arabic{equation}}
+
+\section{Dynamical Model} \label{supp:dynamical_model}
 
 \begin{itemize}
 
@@ -925,6 +949,31 @@ Implementation details, more math details, etc.
 	\item TODO: non-identifiability statement for PDE (to cover the case of our coupled PDE-ODE
 	      model).
 
+\end{itemize}
+
+\section{Inference Model} \label{supp:inference_model}
+
+\begin{itemize}
+	\item TODO: Quantification of the effect of the coverage distortions on the inference model.
+	\item TODO: Impact of the sequence-dependent coverage distortions on the estimates.
+	\item TODO: Choice of a normal prior for the regularization (control of the flat directions, joint multivariate fit), and the multivariate prior estimation.
+\end{itemize}
+
+\section{Implementation} \label{supp:implementation}
+
+\begin{itemize}
+	\item TODO: Preprocessing, following the Nextflow pipeline: alignment, reduction of the reads to points, intron annotation and blacklisting, intron trimming, coverage and read counts, normalization, gene filtering.
+	\item TODO: Modeling: design matrices, count dispersions, the unregularized fit, the regularized refit, output tables.
+\end{itemize}
+
+\section{Results} \label{supp:results}
+
+\subsection{Minor spliceosome inhibition} \label{supp:minor_spliceosome}
+
+\begin{itemize}
+	\item TODO: Matching of the MIDB minor introns to our intron annotation (liftover to GRCm39, overlap rules, excluded intron classes), and how many minor introns are lost at each step.
+	\item TODO: Comparison with all major introns as the control.
+	\item TODO: Analysis with the regularized LFCs.
 \end{itemize}
 
 \end{document}
