@@ -119,15 +119,13 @@ Here we briefly review methods most relevant to our approach; for a more compreh
 \section{Dynamical Model of RNA Metabolism} \label{dynamical_model}
 
 We will now describe a simple dynamical model of RNA metabolism.
-For a more thorough description of the model and its assumptions, please see the section \nameref{supplementary_methods}.
-% TODO (supplement): S1, full description of the model and its assumptions.
-
-Mathematically, the model couples a transport partial differential equation (PDE) for the spatial density of elongating polymerases along the gene with a small set of ordinary differential equations (ODEs) for the abundances of completed (mature) transcripts and unspliced introns.
+Mathematically, the model couples a transport partial differential equation (PDE) for the spatial density of elongating RNA polymerases along the gene with a small set of ordinary differential equations (ODEs) for the abundances of completed (mature) transcripts and unspliced introns.
 
 \subsection{Model Schema and Kinetic Rates}
 
-Transcription is started by the RNA polymerase binding to the transcription start site (TSS) on DNA.
-Then, the RNA polymerase transcribes DNA by moving along it, elongating the nascent transcript.
+We focus on transcription by RNA polymerase II (Pol II), which transcribes all protein-coding genes.
+Transcription is started by Pol II binding to the transcription start site (TSS) on DNA.
+Then, Pol II transcribes the gene, elongating the nascent transcript.
 Once an intron is fully transcribed, the splicing machinery removes the intron from the transcript and degrades it.
 Finally, mature transcripts live in the cell until they are eventually degraded.
 The schema of this model is visualized in figure~\ref{fig:rna_metabolism_schema}.
@@ -139,20 +137,18 @@ The schema of this model is visualized in figure~\ref{fig:rna_metabolism_schema}
 \end{figure}
 
 Our description focuses only on the processes in RNA metabolism that can be captured by total RNA-seq data.
-Other processes, such as nuclear export or translation, are not reflected in total RNA-seq, and we therefore omit them in our model.
-
 The four processes described in our model - transcription initiation, transcription elongation,
 intron splicing and RNA degradation - are chemical reactions, and their speeds can be described by
 the following kinetic parameters:
 \begin{itemize}
 	\item The transcription \textbf{initiation rate} $k_{\mathrm{init}}$, measured by the number of
-	      polymerases that initiate transcription per second: $\left[ k_{\mathrm{init}} \right]=
+	      polymerases released into productive elongation per second: $\left[ k_{\mathrm{init}} \right]=
 		      \mathrm{polymerases}\ \cdot \mathrm{s}^{-1}$.
 	\item The transcription \textbf{elongation speed} $k_{\mathrm{elong}}$, measured by the number
 	      of base-pairs transcribed per second: $\left[ k_{\mathrm{elong}} \right]= \mathrm{bp}\
 		      \cdot \mathrm{s}^{-1}$.
 	\item The intron \textbf{splicing speed} $k_{\mathrm{splice}}$, measured as the inverse of the
-	      mean time required for intron splicing and degradation: $\left[ k_{\mathrm{splice}}
+	      mean time required to remove a fully transcribed intron, including both steps of splicing and the degradation of the excised intron lariat: $\left[ k_{\mathrm{splice}}
 			      \right]= \mathrm{s}^{-1}$.
 
 	\item The RNA \textbf{degradation rate} $k_{\mathrm{deg}}$, measured as the inverse of the mean
@@ -160,14 +156,22 @@ the following kinetic parameters:
 		      \mathrm{s}^{-1}$.
 \end{itemize}
 We assume that the kinetic rates may be different for different genes, and that the splicing speed may also vary for different introns in a given gene.
-Moreover, we assume that the kinetic rates may vary between conditions of the sample (e.g., comparing treated versus control samples), and this variation is what our statistical model (described in the section \nameref{inference_model}) aims to estimate.
+Similarly, the elongation speed may vary along the gene, as elongation is generally slower near the promoter and accelerates further downstream \citep{jonkersGenomewideDynamicsPol2014, munizRNAPolymeraseII2021}.
+Moreover, we assume that the kinetic rates may vary between conditions of the sample (e.g., comparing treated versus control samples), and estimating this variation is the aim of our inference model, which we describe in the section \nameref{inference_model}.
+Besides these variations, we assume the kinetic rates to be constant in time.
 
-Besides these variations, we assume the kinetic rates to be constant.
-That is, while our model will describe how abundances of different RNA molecules change in time, the kinetic rates themselves are assumed to stay unchanged.
-Moreover, we assume that the elongation speed $k_{\mathrm{elong}}$ is constant across the whole gene; we will partially relax this assumption in the section \nameref{inference_model}.
-
-We also assume that transcription starts only at the TSS and terminates at the transcription end site (TES).
-That is, we assume no cryptic initiation within the gene body, and also no premature termination of transcription.
+Our model does not include several other processes in RNA metabolism.
+Some of them, such as nuclear export or RNA modifications, are not reflected in total RNA-seq data, although they may still affect the rates in our model (for example, the degradation rate).
+Two others, promoter-proximal pausing and transcription downstream of the polyadenylation site, are in principle reflected in the data, but we do not model them either.
+Shortly after it starts transcribing, Pol II usually pauses a few tens of base-pairs downstream of the TSS, before it is either released into productive elongation or terminates.
+% TODO citation for promoter-proximal pausing (e.g. a review).
+The RNA carried by the paused polymerases is only a few tens of bases long, and is mostly not captured in standard total RNA-seq libraries.
+We therefore define initiation as the release of Pol II into productive elongation.
+At the other end of the gene, Pol II continues transcribing downstream of the polyadenylation site before it terminates.
+% TODO citation for transcription downstream of the polyadenylation site.
+However, the transcript is cleaved at the polyadenylation site, which releases it from Pol II, while the RNA transcribed downstream of the site is quickly degraded.
+We therefore consider the transcript finished once Pol II reaches the polyadenylation site at the end of the gene.
+Finally, we assume that there is no cryptic initiation and no premature termination of transcription within the gene body.
 
 \subsection{State Variables}
 We will describe the model state by the following variables: density of the polymerases transcribing the gene $\rho(x)$, number of mature transcripts $T_{\mathrm{mature}}$, and, for each intron in the gene, the number of fully transcribed but unspliced introns $I_{\mathrm{unspliced}}$.
@@ -932,11 +936,6 @@ Illustrations were created with BioRender.com.
 \section{Dynamical Model} \label{supp:dynamical_model}
 
 \begin{itemize}
-
-	\item Note about constant $k_{elong}$ across the gene body: This is a somewhat simplifying
-	      assumption, as the elongation speed was reported to vary inside a gene body as well,
-	      specifically being slower for the first 10-15 kb and then accelerating downstream
-	      \citep{munizRNAPolymeraseII2021}.
 
 	\item Note about transcript heterogeneity: ODE (exponential decay term) assumes a well-mixed pool
 	      of mature transcripts.
