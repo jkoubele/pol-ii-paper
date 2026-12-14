@@ -208,14 +208,16 @@ We do not model these processing steps explicitly and treat all finished transcr
 
 Similarly, for a given intron, we denote the amount of finished but yet unspliced introns as $I_{\mathrm{unspliced}}$.
 We don't make any assumptions about the transcript in which such an unspliced intron is located: the transcript may be nascent, transcribed but not processed yet, or the unspliced intron may be retained in an otherwise mature transcript.
+We also include in $I_{\mathrm{unspliced}}$ the introns in the intermediate step of splicing, and the excised intron lariats that are not yet degraded, as we describe the removal of the intron through all these steps by the single rate $k_{\mathrm{splice}}$.
 
 \subsection{Model Dynamics}
 We will now describe the dynamics of our model.
-For the sake of brevity, we will write the explicit time argument only for the variables that also depend on the location $x$.
+For the sake of brevity, we will write the explicit time argument only for the time-dependent quantities that also depend on the location~$x$.
 
-To begin with, we define the polymerase flux as
+To begin with, we denote by $k_{\mathrm{elong}}(x)$ the elongation speed at the location $x$, which we assume to be positive along the whole gene.
+We then define the polymerase flux as
 \begin{equation} \label{eq:flux_def}
-	J(x,t) = k_{\mathrm{elong}} \cdot \rho(x,t)
+	J(x,t) = k_{\mathrm{elong}}(x) \cdot \rho(x,t)
 \end{equation}
 The flux represents the rate at which polymerases pass the location $x$, and is measured in polymerases per second: $\left[ J \right] = \mathrm{polymerases}\ \cdot \mathrm{s}^{-1}$.
 
@@ -245,7 +247,7 @@ We will now discuss the model dynamics in more detail.
 	      It states that polymerases enter the gene at $x=0$ with rate $k_{\mathrm{init}}$.
 
 	\item Equation~\eqref{eq:elongation} describes the \textbf{transcription elongation}.
-	      Polymerases move along the gene at speed $k_{\mathrm{elong}}$, giving rise to the flux $J(x,t)$.
+	      Polymerases transcribe the gene at the local speed $k_{\mathrm{elong}}(x)$, giving rise to the flux $J(x,t)$.
 	      Because polymerases are neither created nor destroyed within the gene body, the density at a given location changes only through the imbalance between the flux entering and leaving it — that is, the negative spatial gradient of the flux.
 
 	\item Equation~\eqref{eq:mature} describes \textbf{transcript maturation} and
@@ -266,6 +268,11 @@ Since total RNA-seq provides only a single snapshot in time, our inference model
 To obtain the steady-state solution, we set time derivatives of all variables to zero.
 The full derivation is provided in the \nameref{supplementary_methods}.
 % TODO (supplement): S1, derivation of the steady-state solution.
+To write the solution, we define the average elongation speed over an interval $(a,b)$ as its length divided by the time needed to transcribe it:
+\begin{equation} \label{eq:mean_elong}
+	\bar{k}_{\mathrm{elong}} = \frac{b-a}{\int_{a}^{b} \frac{1}{k_{\mathrm{elong}}(x)} dx}
+\end{equation}
+We denote by $\bar{k}_{\mathrm{elong}}^{\mathrm{gene}}$ and $\bar{k}_{\mathrm{elong}}^{\mathrm{intron}}$ the average elongation speed over the whole gene and over the intron, respectively.
 We obtain the following solution:
 \begin{tcolorbox}[
 		colback=white, colframe=black, boxrule=0.4pt, arc=1pt,
@@ -275,9 +282,9 @@ We obtain the following solution:
 	]
 	\begin{subequations}
 		\begin{align}
-			\rho(x)                & = \frac{k_{\mathrm{init}}}{k_{\mathrm{elong}}} \label{eq:rho_ss}                           \\
-			T_{\mathrm{nascent}}   & = \frac{L_{\mathrm{gene}} \cdot k_\mathrm{init}}{k_\mathrm{elong}}  \label{eq:t_nas_ss}    \\
-			I_{\mathrm{nascent}}   & = \frac{L_{\mathrm{intron}} \cdot  k_\mathrm{init}}{k_\mathrm{elong}}  \label{eq:i_nas_ss} \\
+			\rho(x)                & = \frac{k_{\mathrm{init}}}{k_{\mathrm{elong}}(x)} \label{eq:rho_ss}                                          \\
+			T_{\mathrm{nascent}}   & = \frac{L_{\mathrm{gene}} \cdot k_\mathrm{init}}{\bar{k}_{\mathrm{elong}}^{\mathrm{gene}}}  \label{eq:t_nas_ss}      \\
+			I_{\mathrm{nascent}}   & = \frac{L_{\mathrm{intron}} \cdot  k_\mathrm{init}}{\bar{k}_{\mathrm{elong}}^{\mathrm{intron}}}  \label{eq:i_nas_ss} \\
 			T_{\mathrm{mature}}    & = \frac{k_\mathrm{init} }{k_\mathrm{deg}}  \label{eq:t_mat_ss}                             \\
 			I_{\mathrm{unspliced}} & = \frac{k_\mathrm{init} }{k_\mathrm{splice}}  \label{eq:i_unspliced_ss}
 		\end{align}
@@ -285,11 +292,11 @@ We obtain the following solution:
 \end{tcolorbox}
 We will now comment on the steady-state solution described above.
 \begin{itemize}
-	\item The density $\rho(x)$ is uniform over the whole gene body.
-	      Its value scales proportionately with $k_{\mathrm{init}}$ and inversely proportionally with $k_{\mathrm{elong}}$.
+	\item The flux $J(x)$ is equal to $k_{\mathrm{init}}$ along the whole gene, as every polymerase that enters the gene also reaches its end.
+	      The density $\rho(x)$ therefore scales proportionately with $k_{\mathrm{init}}$ and inversely proportionally with the local elongation speed $k_{\mathrm{elong}}(x)$, so that the density is higher where elongation is slower.
 	\item The values of $T_{\mathrm{nascent}}$ and $I_{\mathrm{nascent}}$ are obtained by
 	      integrating the density $\rho(x)$ over the gene and intron body, respectively.
-	      For this reason, they scale proportionally with $L_{\mathrm{gene}}$ and $L_{\mathrm{intron}}$, respectively.
+	      For this reason, they scale proportionally with $L_{\mathrm{gene}}$ and $L_{\mathrm{intron}}$, and inversely proportionally with the average elongation speed over the gene and intron, respectively.
 	\item In contrast, $T_{\mathrm{mature}}$ and $I_{\mathrm{unspliced}}$ are pools of fully
 	      transcribed molecules, and therefore have no dependence on the gene or intron length.
 	      Each of them scales proportionally with the common production rate $k_{\mathrm{init}}$, and inversely proportionally with their corresponding removal rate.
@@ -338,6 +345,7 @@ The read coverage can be decomposed into two parts: the location of reads (the '
 Here we focus on the shape; the scale enters our model through the read counts, as described below.
 
 We now consider an intron of length $L_{\mathrm{intron}}$; without loss of generality, we assume that it starts at position $s=0$.
+We also assume that the elongation speed is constant within the intron, and denote it by $k_{\mathrm{elong}}$, which is then equal to the average elongation speed $\bar{k}_{\mathrm{elong}}^{\mathrm{intron}}$ over the intron.
 We will model each short sequencing read as a point $x \in \left[0, L_{\mathrm{intron}} \right]$.
 The shape of read coverage can then be described by a probability density $p(x)$, specifying the location of reads.
 Nascent and unspliced introns produce
@@ -353,7 +361,7 @@ a mixture coefficient giving the proportion of reads from nascent introns:
 	\pi = \frac{I_{\mathrm{nascent}}}{I_{\mathrm{nascent}} + 2 \cdot I_{\mathrm{unspliced}}}
 \end{equation}
 The constant term $2$ accounts for the fact that a nascent intron is, on average, only half transcribed, and therefore produces about half as many reads as a fully transcribed unspliced intron.
-This follows from the uniform polymerase density \eqref{eq:rho_ss}.
+This follows from the polymerase density \eqref{eq:rho_ss} being constant within the intron.
 
 Plugging in the steady-state solution for $I_{\mathrm{nascent}}$ and $I_{\mathrm{unspliced}}$, we
 obtain:
@@ -379,7 +387,7 @@ This gives us:
 \begin{equation} \label{eq:nascent_density_propto}
 	p_{\mathrm{nascent}}(x)  \propto \int_{x}^{L_{\mathrm{intron}}} \rho (z) dz
 \end{equation}
-The steady-state solution \eqref{eq:rho_ss} gives a polymerase density $\rho(x)$ that is constant over the gene body.
+As the elongation speed is constant within the intron, the steady-state solution \eqref{eq:rho_ss} gives a polymerase density $\rho(x)$ that is constant within the intron as well.
 Carrying out the integral in \eqref{eq:nascent_density_propto} and normalizing
 to a probability density gives us:
 \begin{equation} \label{eq:p_nascent}
@@ -412,7 +420,7 @@ The decrease in coverage along the intron is clearly visible when the coverage i
 	\label{fig:intron_coverage_shape}
 \end{figure}
 
-We note that the same argument can also be applied to whole transcripts: the fraction of exonic
+We note that the same argument can also be applied to whole transcripts: for an elongation speed constant along the whole gene, the fraction of exonic
 reads originating from nascent transcripts is
 \begin{equation} \label{eq:pi_gene}
 	\begin{split}
@@ -449,8 +457,8 @@ The intercept terms therefore correspond to the reference condition, that is, to
 We will now describe a model fitted on a specific gene, with $m \geq 1$ introns.
 We will discuss variants of this model, including one fitted on data from multiple genes jointly later on.
 
-Our inference model relaxes one assumption of the section \nameref{dynamical_model}: we require the elongation speed to be constant only within each intron, and denote by $k_{\mathrm{elong},i}$ the elongation speed over the intron $i$.
-The polymerase density then remains constant within each intron, equal to $k_{\mathrm{init}} / k_{\mathrm{elong},i}$, so the results \eqref{eq:i_nas_ss}, \eqref{eq:pi_rates} and \eqref{eq:p_nascent} hold as derived, with $k_{\mathrm{elong}}$ replaced by $k_{\mathrm{elong},i}$.
+As in the section \nameref{subsec:coverage_shape}, we assume the elongation speed to be constant within each intron, although it may differ between the introns of a gene, and we denote by $k_{\mathrm{elong},i}$ the elongation speed over the intron $i$.
+The polymerase density is then constant within each intron, equal to $k_{\mathrm{init}} / k_{\mathrm{elong},i}$, so the results \eqref{eq:i_nas_ss}, \eqref{eq:pi_rates} and \eqref{eq:p_nascent} hold for each intron, with $k_{\mathrm{elong}}$ replaced by $k_{\mathrm{elong},i}$.
 The splicing speed may differ between the introns of a gene, as assumed in the section \nameref{dynamical_model}, and we denote by $k_{\mathrm{splice},i}$ the splicing speed of the intron $i$.
 We likewise denote by $L_{\mathrm{intron},i}$ the length of the intron $i$.
 
