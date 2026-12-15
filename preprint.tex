@@ -254,10 +254,11 @@ We will now discuss the model dynamics in more detail.
 	      \textbf{degradation}.
 	      The production term $J(L_{\mathrm{gene}},t)$ is the flux of polymerases at the gene end, producing newly matured transcripts.
 	      The decay term $-k_{\mathrm{deg}} \cdot T_{\mathrm{mature}}$ models their degradation, treating $T_{\mathrm{mature}}$ as a well-mixed pool that decays exponentially.
+	      Although RNA degradation proceeds through several steps, we describe it by exponential decay with a single rate, which requires only one parameter and is the standard choice in dynamical models of RNA metabolism \citep{furlanDynamicsTranscriptionalPosttranscriptional2021}.
 
 	\item Equation~\eqref{eq:splice} describes \textbf{intron completion} and \textbf{splicing}.
 	      The production term $J(s+L_{\mathrm{intron}},t)$ is the flux of polymerases at the intron end, producing newly completed introns.
-	      The decay term $-k_{\mathrm{splice}} \cdot I_{\mathrm{unspliced}}$ models intron splicing and degradation, again as exponential decay.
+	      The decay term $-k_{\mathrm{splice}} \cdot I_{\mathrm{unspliced}}$ models intron splicing and degradation, again as exponential decay with a single rate.
 
 \end{itemize}
 
@@ -266,8 +267,7 @@ We will now derive the steady-state solution of our model.
 Since total RNA-seq provides only a single snapshot in time, our inference model (described in the section \nameref{inference_model}) assumes that the system is at steady state, i.e., the cells are in homeostasis.
 
 To obtain the steady-state solution, we set time derivatives of all variables to zero.
-The full derivation is provided in the \nameref{supplementary_methods}.
-% TODO (supplement): S1, derivation of the steady-state solution.
+The full derivation is provided in the section \nameref{supp:steady_state} of the \nameref{supplementary_methods}.
 To write the solution, we define the average elongation speed over an interval $(a,b)$ as its length divided by the time needed to transcribe it:
 \begin{equation} \label{eq:mean_elong}
 	\bar{k}_{\mathrm{elong}} = \frac{b-a}{\int_{a}^{b} \frac{1}{k_{\mathrm{elong}}(x)} dx}
@@ -309,8 +309,7 @@ All steady-state quantities derived above depend on ratios of the kinetic rates,
 Consequently, observing these steady-state quantities is informative about ratios of the kinetic rates, while the individual rates remain non-identifiable.
 
 This type of non-identifiability is common in dynamical models of RNA metabolism \citep{furlanDynamicsTranscriptionalPosttranscriptional2021}, rather than being a special property of our model.
-We illustrate it here using a general ODE system; a more general treatment, which also covers the PDE formulation, is provided in the section \nameref{supplementary_methods}.
-% TODO (supplement): S1, structural non-identifiability for the coupled PDE-ODE model.
+We illustrate it here using a general ODE system.
 Consider an autonomous dynamical system with state vector $\boldsymbol{x}$ and dynamics
 \begin{equation} \label{eq:autonomous_ode}
 	\frac{d\boldsymbol{x}}{dt} = f(\boldsymbol{x}).
@@ -943,20 +942,51 @@ Illustrations were created with BioRender.com.
 
 \section{Dynamical Model} \label{supp:dynamical_model}
 
-\begin{itemize}
+\subsection{Steady-State Solution} \label{supp:steady_state}
+Here we derive the steady-state solution \eqref{eq:rho_ss}--\eqref{eq:i_unspliced_ss} of the model dynamics \eqref{eq:initiation}--\eqref{eq:splice}.
+At steady state, none of the state variables changes in time, and we therefore set all the time derivatives in \eqref{eq:elongation}--\eqref{eq:splice} to zero.
+As the variables then no longer depend on time, we drop the time argument, and write, for example, $\rho(x)$ instead of $\rho(x,t)$.
 
-	\item Note about transcript heterogeneity: ODE (exponential decay term) assumes a well-mixed pool
-	      of mature transcripts.
-	      In some experimental settings, the pool of measured transcripts is not well-mixed: for example, with nascent sequencing via EU-seq, only transcripts finished recently are captured.
-	      The mature transcripts in such a pool may not be degraded exponentially.
-	      A model that captures the transcript heterogeneity, e.g., with length of polyA tail serving as transcript 'health-bar', may be more appropriate.
+We start with the polymerase density.
+Setting the time derivative in \eqref{eq:elongation} to zero gives
+\begin{equation} \label{eq:supp_flux_derivative_ss}
+	\frac{dJ}{dx}(x) = 0
+\end{equation}
+at every location $x$ along the gene.
+The flux $J(x)$ is therefore constant along the whole gene, and as the boundary condition \eqref{eq:initiation} fixes its value at the start of the gene, we obtain
+\begin{equation} \label{eq:supp_flux_ss}
+	J(x) = k_{\mathrm{init}} \quad \forall x \in \left[0, L_{\mathrm{gene}} \right].
+\end{equation}
+Dividing the flux \eqref{eq:flux_def} by the positive elongation speed $k_{\mathrm{elong}}(x)$, we obtain the steady-state density
+\begin{equation*}
+	\rho(x) = \frac{k_{\mathrm{init}}}{k_{\mathrm{elong}}(x)},
+\end{equation*}
+which is the result \eqref{eq:rho_ss}.
 
-	\item TODO: Add computation of the steady-state solution
+Next, we integrate the density to obtain the number of nascent transcripts.
+From the definition \eqref{eq:t_nascent_def}, we get
+\begin{equation*}
+	T_{\mathrm{nascent}} = \int_{0}^{L_{\mathrm{gene}}} \rho(x) dx = k_{\mathrm{init}} \cdot \int_{0}^{L_{\mathrm{gene}}} \frac{1}{k_{\mathrm{elong}}(x)} dx = \frac{L_{\mathrm{gene}} \cdot k_{\mathrm{init}}}{\bar{k}_{\mathrm{elong}}^{\mathrm{gene}}},
+\end{equation*}
+where the last equality follows from the definition of the average elongation speed \eqref{eq:mean_elong}.
+In the same way, the definition \eqref{eq:i_nascent_def} gives
+\begin{equation*}
+	I_{\mathrm{nascent}} = \int_{s}^{s+L_{\mathrm{intron}}} \rho(x) dx = \frac{L_{\mathrm{intron}} \cdot k_{\mathrm{init}}}{\bar{k}_{\mathrm{elong}}^{\mathrm{intron}}}.
+\end{equation*}
+That is, the number of nascent transcripts is the initiation rate multiplied by the time needed to transcribe the gene, given by the integral of $1/k_{\mathrm{elong}}(x)$, and similarly for the nascent introns.
 
-	\item TODO: non-identifiability statement for PDE (to cover the case of our coupled PDE-ODE
-	      model).
+Finally, we derive the amounts of mature transcripts and unspliced introns.
+Setting the time derivative in \eqref{eq:mature} to zero gives
+\begin{equation*}
+	0 = J(L_{\mathrm{gene}}) - k_{\mathrm{deg}} \cdot T_{\mathrm{mature}}.
+\end{equation*}
+By \eqref{eq:supp_flux_ss}, the flux at the end of the gene is $J(L_{\mathrm{gene}}) = k_{\mathrm{init}}$, and therefore $T_{\mathrm{mature}} = k_{\mathrm{init}} / k_{\mathrm{deg}}$.
+In the same way, \eqref{eq:splice} together with $J(s+L_{\mathrm{intron}}) = k_{\mathrm{init}}$ gives $I_{\mathrm{unspliced}} = k_{\mathrm{init}} / k_{\mathrm{splice}}$.
 
-\end{itemize}
+Each step of the derivation determined the value of a variable uniquely, and the steady-state solution is therefore unique.
+
+All four amounts derived above follow the same pattern, known as Little's law: the steady-state amount of a molecule is the rate at which the molecules are produced, $k_{\mathrm{init}}$, multiplied by the mean time that a molecule spends in the given state.
+For nascent transcripts and nascent introns, this is the time needed to transcribe them, for mature transcripts it is the mean lifetime $1/k_{\mathrm{deg}}$, and for unspliced introns it is the mean time $1/k_{\mathrm{splice}}$ needed to remove them.
 
 \section{Inference Model} \label{supp:inference_model}
 
