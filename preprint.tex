@@ -301,6 +301,8 @@ We will now comment on the steady-state solution described above.
 	      transcribed molecules, and therefore have no dependence on the gene or intron length.
 	      Each of them scales proportionally with the common production rate $k_{\mathrm{init}}$, and inversely proportionally with their corresponding removal rate.
 	      The removal rate of mature transcripts is the degradation rate $k_{\mathrm{deg}}$, while the removal rate of unspliced introns is $k_{\mathrm{splice}}$, representing the speed of intron splicing and degradation.
+	\item All four amounts thus follow the same pattern, known as Little's law: each of them equals the production rate $k_{\mathrm{init}}$ multiplied by the mean time that a molecule spends in the given state.
+	      For nascent transcripts and nascent introns, this is the time needed to transcribe the gene or intron, for mature transcripts it is the mean lifetime $1/k_{\mathrm{deg}}$, and for unspliced introns it is the mean time $1/k_{\mathrm{splice}}$ needed to remove them.
 \end{itemize}
 
 \subsection{Structural Non-identifiability} \label{subsec:structural_nonidef}
@@ -973,7 +975,6 @@ In the same way, the definition \eqref{eq:i_nascent_def} gives
 \begin{equation*}
 	I_{\mathrm{nascent}} = \int_{s}^{s+L_{\mathrm{intron}}} \rho(x) dx = \frac{L_{\mathrm{intron}} \cdot k_{\mathrm{init}}}{\bar{k}_{\mathrm{elong}}^{\mathrm{intron}}}.
 \end{equation*}
-That is, the number of nascent transcripts is the initiation rate multiplied by the time needed to transcribe the gene, given by the integral of $1/k_{\mathrm{elong}}(x)$, and similarly for the nascent introns.
 
 Finally, we derive the amounts of mature transcripts and unspliced introns.
 Setting the time derivative in \eqref{eq:mature} to zero gives
@@ -984,9 +985,6 @@ By \eqref{eq:supp_flux_ss}, the flux at the end of the gene is $J(L_{\mathrm{gen
 In the same way, \eqref{eq:splice} together with $J(s+L_{\mathrm{intron}}) = k_{\mathrm{init}}$ gives $I_{\mathrm{unspliced}} = k_{\mathrm{init}} / k_{\mathrm{splice}}$.
 
 Each step of the derivation determined the value of a variable uniquely, and the steady-state solution is therefore unique.
-
-All four amounts derived above follow the same pattern, known as Little's law: the steady-state amount of a molecule is the rate at which the molecules are produced, $k_{\mathrm{init}}$, multiplied by the mean time that a molecule spends in the given state.
-For nascent transcripts and nascent introns, this is the time needed to transcribe them, for mature transcripts it is the mean lifetime $1/k_{\mathrm{deg}}$, and for unspliced introns it is the mean time $1/k_{\mathrm{splice}}$ needed to remove them.
 
 \section{Inference Model} \label{supp:inference_model}
 
