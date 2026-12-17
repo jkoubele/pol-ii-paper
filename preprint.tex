@@ -126,7 +126,7 @@ Mathematically, the model couples a transport partial differential equation (PDE
 We focus on transcription by RNA polymerase II (Pol II), which transcribes all protein-coding genes.
 Transcription is started by Pol II binding to the transcription start site (TSS) on DNA.
 Then, Pol II transcribes the gene, elongating the nascent transcript.
-Once an intron is fully transcribed, the splicing machinery removes the intron from the transcript and degrades it.
+Once an intron is fully transcribed, the splicing machinery removes it from the transcript, and the excised intron is then degraded.
 Finally, mature transcripts live in the cell until they are eventually degraded.
 The schema of this model is visualized in figure~\ref{fig:rna_metabolism_schema}.
 
@@ -145,11 +145,12 @@ the following kinetic parameters:
 	      polymerases released into productive elongation per second: $\left[ k_{\mathrm{init}} \right]=
 		      \mathrm{polymerases}\ \cdot \mathrm{s}^{-1}$.
 	\item The transcription \textbf{elongation speed} $k_{\mathrm{elong}}$, measured by the number
-	      of base-pairs transcribed per second: $\left[ k_{\mathrm{elong}} \right]= \mathrm{bp}\
+	      of base pairs transcribed per second: $\left[ k_{\mathrm{elong}} \right]= \mathrm{bp}\
 		      \cdot \mathrm{s}^{-1}$.
 	\item The intron \textbf{splicing speed} $k_{\mathrm{splice}}$, measured as the inverse of the
 	      mean time required to remove a fully transcribed intron, including both steps of splicing and the degradation of the excised intron lariat: $\left[ k_{\mathrm{splice}}
 			      \right]= \mathrm{s}^{-1}$.
+	      An intron retained in a fraction of the transcripts is removed from them only when the transcripts are degraded, which also contributes to this mean time.
 
 	\item The RNA \textbf{degradation rate} $k_{\mathrm{deg}}$, measured as the inverse of the mean
 	      time that a mature transcript will live in a cell: $\left[ k_{\mathrm{deg}} \right]=
@@ -163,7 +164,7 @@ Besides these variations, we assume the kinetic rates to be constant in time.
 Our model does not include several other processes in RNA metabolism.
 Some of them, such as nuclear export or RNA modifications, are not reflected in total RNA-seq data, although they may still affect the rates in our model (for example, the degradation rate).
 Two others, promoter-proximal pausing and transcription downstream of the polyadenylation site, are in principle reflected in the data, but we do not model them either.
-Shortly after it starts transcribing, Pol II usually pauses a few tens of base-pairs downstream of the TSS, before it is either released into productive elongation or terminates \citep{corePromoterproximalPausingRNA2019}.
+Shortly after it starts transcribing, Pol II usually pauses a few tens of base pairs downstream of the TSS, before it is either released into productive elongation or terminates \citep{corePromoterproximalPausingRNA2019}.
 The RNA carried by the paused polymerases is only a few tens of bases long, and is mostly not captured in standard total RNA-seq libraries.
 We therefore define initiation as the release of Pol II into productive elongation.
 At the other end of the gene, Pol II continues transcribing downstream of the polyadenylation site before it terminates.
@@ -181,7 +182,7 @@ As bulk total RNA-seq measures RNA pooled from many cells, these variables descr
 Each of these variables is a function of time; we omit writing the explicit time argument in this section for the sake of brevity.
 
 We assume a given gene (in a given biological sample) of a length $L_{\mathrm{gene}}$.
-The gene length is measured in base-pairs, $\left[ L_{\mathrm{gene}} \right]= \mathrm{bp}$.
+The gene length is measured in base pairs, $\left[ L_{\mathrm{gene}} \right]= \mathrm{bp}$.
 We consider the gene to be a continuous interval $\left[0, L_{\mathrm{gene}} \right]$.
 
 The polymerases transcribing the gene are modeled by a continuous density function $\rho(x), x \in \left[0, L_{\mathrm{gene}} \right]$.
@@ -207,8 +208,8 @@ We use the term \textit{mature} loosely to mean a transcript whose transcription
 We do not model these processing steps explicitly and treat all finished transcripts as a single pool $T_{\mathrm{mature}}$.
 
 Similarly, for a given intron, we denote the amount of finished but yet unspliced introns as $I_{\mathrm{unspliced}}$.
-We don't make any assumptions about the transcript in which such an unspliced intron is located: the transcript may be nascent, transcribed but not processed yet, or the unspliced intron may be retained in an otherwise mature transcript.
-We also include in $I_{\mathrm{unspliced}}$ the introns in the intermediate step of splicing, and the excised intron lariats that are not yet degraded, as we describe the removal of the intron through all these steps by the single rate $k_{\mathrm{splice}}$.
+We do not make any assumptions about the transcript in which such an unspliced intron is located: the transcript may be nascent, transcribed but not processed yet, or the unspliced intron may be retained in an otherwise mature transcript.
+We also include in $I_{\mathrm{unspliced}}$ the introns in the intermediate step of splicing, and the excised intron lariats that are not yet degraded, as we describe the removal of the intron through all these steps by the single rate~$k_{\mathrm{splice}}$.
 
 \subsection{Model Dynamics}
 We will now describe the dynamics of our model.
@@ -268,7 +269,7 @@ Since total RNA-seq data from one time point provide only a single snapshot of t
 We discuss when this assumption holds in the section \nameref{subsec:convergence}.
 
 To obtain the steady-state solution, we set time derivatives of all variables to zero.
-The full derivation is provided in the section \nameref{supp:steady_state} of the \nameref{supplementary_methods}.
+The full derivation is provided in the Supplementary Section~\ref{supp:steady_state}.
 To write the solution, we define the average elongation speed over an interval $(a,b)$ as its length divided by the time needed to transcribe it:
 \begin{equation} \label{eq:mean_elong}
 	\bar{k}_{\mathrm{elong}} = \frac{b-a}{\int_{a}^{b} \frac{1}{k_{\mathrm{elong}}(x)} dx}
@@ -294,13 +295,13 @@ We obtain the following solution:
 We will now comment on the steady-state solution described above.
 \begin{itemize}
 	\item The flux $J(x)$ is equal to $k_{\mathrm{init}}$ along the whole gene, as every polymerase that enters the gene also reaches its end.
-	      The density $\rho(x)$ therefore scales proportionately with $k_{\mathrm{init}}$ and inversely proportionally with the local elongation speed $k_{\mathrm{elong}}(x)$, so that the density is higher where elongation is slower.
+	      The density $\rho(x)$ is therefore proportional to $k_{\mathrm{init}}$ and inversely proportional to the local elongation speed $k_{\mathrm{elong}}(x)$, so that the density is higher where elongation is slower.
 	\item The values of $T_{\mathrm{nascent}}$ and $I_{\mathrm{nascent}}$ are obtained by
 	      integrating the density $\rho(x)$ over the gene and intron body, respectively.
-	      For this reason, they scale proportionally with $L_{\mathrm{gene}}$ and $L_{\mathrm{intron}}$, and inversely proportionally with the average elongation speed over the gene and intron, respectively.
+	      For this reason, they are proportional to $L_{\mathrm{gene}}$ and $L_{\mathrm{intron}}$, and inversely proportional to the average elongation speed over the gene and intron, respectively.
 	\item In contrast, $T_{\mathrm{mature}}$ and $I_{\mathrm{unspliced}}$ are pools of fully
 	      transcribed molecules, and therefore have no dependence on the gene or intron length.
-	      Each of them scales proportionally with the common production rate $k_{\mathrm{init}}$, and inversely proportionally with their corresponding removal rate.
+	      Each of them is proportional to the common production rate $k_{\mathrm{init}}$, and inversely proportional to its corresponding removal rate.
 	      The removal rate of mature transcripts is the degradation rate $k_{\mathrm{deg}}$, while the removal rate of unspliced introns is $k_{\mathrm{splice}}$, representing the speed of intron splicing and degradation.
 	\item All four amounts thus follow the same pattern, known as Little's law: each of them equals the production rate $k_{\mathrm{init}}$ multiplied by the mean time that a molecule spends in the given state.
 	      For nascent transcripts and nascent introns, this is the time needed to transcribe the gene or intron, for mature transcripts it is the mean lifetime $1/k_{\mathrm{deg}}$, and for unspliced introns it is the mean time $1/k_{\mathrm{splice}}$ needed to remove them.
@@ -326,7 +327,7 @@ In a model of metabolism, $c \cdot f(\boldsymbol{x})$ describes a system in whic
 Because scaling all rates by a common factor leaves the observations unchanged, any identifiable quantity must be unchanged by such scaling, which is exactly the case for ratios of rates.
 
 Because only ratios of rates are identifiable, comparing biological conditions can reveal changes only in these ratios.
-As the logarithm of a ratio is a difference of logarithms, the log fold change (LFC) of a rate ratio equals the difference of the individual rate LFCs, for example $\mathrm{LFC}(k_{\mathrm{elong}} / k_{\mathrm{deg}}) = \mathrm{LFC}(k_{\mathrm{elong}}) - \mathrm{LFC}(k_{\mathrm{deg}})$.
+As the logarithm of a ratio is a difference of logarithms, the log fold change (LFC) of a rate ratio equals the difference of the individual rate LFCs, for example $\mathrm{LFC}(k_{\mathrm{splice}} / k_{\mathrm{deg}}) = \mathrm{LFC}(k_{\mathrm{splice}}) - \mathrm{LFC}(k_{\mathrm{deg}})$.
 Such differences of LFCs are therefore the quantities that our inference model estimates.
 
 Finally, we note that the compositional nature of RNA-seq data introduces a second, independent source of non-identifiability.
@@ -341,18 +342,18 @@ In contrast, an intervention such as a drug treatment or the depletion of a prot
 We consider the simplest case of a step change, in which the rates switch to new values at a single time point and then remain constant.
 
 The amounts of RNA molecules in our model approach their new steady state on different time scales.
-The nascent transcripts and nascent introns are at it once the polymerases that entered the gene after the change reach the end of the gene or intron, which takes minutes for most genes, but may take hours for the longest ones.
+The nascent transcripts and nascent introns reach their new steady state once the polymerases that entered the gene after the change reach the end of the gene or intron, which takes minutes for most genes, but may take hours for the longest ones.
 The unspliced introns and the mature transcripts approach it exponentially, which takes a few multiples of their mean lifetime, i.e., of $1/k_{\mathrm{splice}}$ and $1/k_{\mathrm{deg}}$, respectively.
 For the unspliced introns, this ranges from minutes to about an hour, while for the mature transcripts it is typically hours, or even days for stable transcripts.
-We derive these results in the section \nameref{supp:convergence} of the \nameref{supplementary_methods}.
+We derive these results in the Supplementary Section~\ref{supp:convergence}.
 
 The consequences depend on which rate has changed:
 \begin{itemize}
 	\item A change in $k_{\mathrm{init}}$ affects all quantities, and the mature transcripts typically approach their new steady state much more slowly than the other quantities, as their degradation is slow compared with the other processes.
 	\item A change in $k_{\mathrm{elong}}$ changes the steady-state amounts of nascent transcripts and nascent introns, but not those of unspliced introns and mature transcripts.
 	      The unspliced introns and mature transcripts still change temporarily, while the polymerase density adjusts to the new elongation speed.
-	      For the unspliced introns, this change may be large, as the time needed to transcribe the gene may be comparable with their lifetime.
-	      However, it disappears quickly, within a few multiples of the mean splicing time $1/k_{\mathrm{splice}}$.
+	      For the unspliced introns, this change may be large, as the time needed to transcribe the gene up to the intron may be comparable with their lifetime.
+	      However, once the polymerase density has adjusted, it disappears within a few multiples of the mean splicing time $1/k_{\mathrm{splice}}$.
 	      For the mature transcripts, the change is relatively small, as the time needed to transcribe the gene is usually short compared with their lifetime, but it disappears only as fast as the mature transcripts are degraded.
 	\item A change in $k_{\mathrm{splice}}$ affects only the unspliced introns, which approach their new steady state within a few multiples of the new mean splicing time $1/k_{\mathrm{splice}}$.
 	\item A change in $k_{\mathrm{deg}}$ affects only the mature transcripts, which approach their new steady state within hours or days.
@@ -1032,12 +1033,12 @@ A polymerase that is located upstream of $x$ at $t = 0$ reaches $x$ within the t
 For $t > \tau(x)$, all polymerases that pass the location $x$ during a time interval $(t, t+h)$, for any $h > 0$, therefore entered the gene after the change.
 As each of them needed the time $\tau(x)$ to reach $x$, these are the polymerases that entered the gene during the time interval $(t - \tau(x), t + h - \tau(x))$.
 By the boundary condition \eqref{eq:initiation}, the number of these polymerases is $k_{\mathrm{init}} \cdot h$, and the flux at the location $x$, i.e., the number of polymerases passing it per unit of time, is therefore equal to $k_{\mathrm{init}}$.
-Dividing the flux by the elongation speed, as in the section \nameref{supp:steady_state}, we obtain
+Dividing the flux by the elongation speed, as in Section~\ref{supp:steady_state}, we obtain
 \begin{equation*}
 	J(x,t) = k_{\mathrm{init}}, \quad \rho(x,t) = \frac{k_{\mathrm{init}}}{k_{\mathrm{elong}}(x)} \quad \text{for } t > \tau(x),
 \end{equation*}
 which is the steady-state density \eqref{eq:rho_ss}.
-Integrating the density as in the section \nameref{supp:steady_state}, $T_{\mathrm{nascent}}$ and $I_{\mathrm{nascent}}$ are equal to their steady-state values \eqref{eq:t_nas_ss} and \eqref{eq:i_nas_ss} for $t > \tau(L_{\mathrm{gene}})$ and $t > \tau(s + L_{\mathrm{intron}})$, respectively.
+Integrating the density as in Section~\ref{supp:steady_state},$T_{\mathrm{nascent}}$ and $I_{\mathrm{nascent}}$ are equal to their steady-state values \eqref{eq:t_nas_ss} and \eqref{eq:i_nas_ss} for $t > \tau(L_{\mathrm{gene}})$ and $t > \tau(s + L_{\mathrm{intron}})$, respectively.
 
 Here we assumed that the polymerases transcribing the gene at the time of the change also switch to the new elongation speed.
 If they keep their previous speed instead, the result above holds for the polymerases that entered the gene after the change, and the density reaches its steady state once the previous polymerases have also finished transcribing the gene.
