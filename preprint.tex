@@ -178,6 +178,7 @@ We will describe the model state by the following variables: density of the poly
 Furthermore, the polymerase density $\rho(x)$ can be used to derive the number of nascent transcripts $T_{\mathrm{nascent}}$ and the number of introns currently being transcribed $I_{\mathrm{nascent}}$.
 These variables are described in more detail below.
 
+As bulk total RNA-seq measures RNA pooled from many cells, these variables describe averages over the cell population, and we therefore treat them as continuous quantities.
 Each of these variables is a function of time; we omit writing the explicit time argument in this section for the sake of brevity.
 
 We assume a given gene (in a given biological sample) of a length $L_{\mathrm{gene}}$.
@@ -264,7 +265,8 @@ We will now discuss the model dynamics in more detail.
 
 \subsection{Steady-State Solution} \label{subsec:steady_state}
 We will now derive the steady-state solution of our model.
-Since total RNA-seq provides only a single snapshot in time, our inference model (described in the section \nameref{inference_model}) assumes that the system is at steady state, i.e., the cells are in homeostasis.
+Since total RNA-seq data from one time point provide only a single snapshot of the system, our inference model (described in the section \nameref{inference_model}) assumes that the system is at steady state.
+We discuss when this assumption holds in the section \nameref{subsec:convergence}.
 
 To obtain the steady-state solution, we set time derivatives of all variables to zero.
 The full derivation is provided in the section \nameref{supp:steady_state} of the \nameref{supplementary_methods}.
@@ -330,6 +332,36 @@ Such differences of LFCs are therefore the quantities that our inference model e
 
 Finally, we note that the compositional nature of RNA-seq data introduces a second, independent source of non-identifiability.
 We describe it, and which of the estimated quantities it affects, in the section \nameref{subsec:compositional_nonidef}.
+
+\subsection{Convergence to Steady State} \label{subsec:convergence}
+We now discuss under which conditions the steady-state assumption holds, and what happens when it is violated.
+The system is close to steady state when the kinetic rates have been constant for a time that is long compared with the slowest process in our model, which is usually the degradation of mature transcripts.
+This is the case, for example, when comparing samples of different genotypes.
+
+In contrast, an intervention such as a drug treatment or the depletion of a protein can change some of the kinetic rates, and the system then needs time to approach its new steady state.
+We consider the simplest case of a step change, in which the rates switch to new values at a single time point and then remain constant.
+
+The amounts of RNA molecules in our model approach their new steady state on different time scales.
+The nascent transcripts and nascent introns are at it once the polymerases that entered the gene after the change reach the end of the gene or intron, which takes minutes for most genes, but may take hours for the longest ones.
+The unspliced introns and the mature transcripts approach it exponentially, which takes a few multiples of their mean lifetime, i.e., of $1/k_{\mathrm{splice}}$ and $1/k_{\mathrm{deg}}$, respectively.
+For the unspliced introns, this ranges from minutes to about an hour, while for the mature transcripts it is typically hours, or even days for stable transcripts.
+We derive these results in the section \nameref{supp:convergence} of the \nameref{supplementary_methods}.
+
+The consequences depend on which rate has changed:
+\begin{itemize}
+	\item A change in $k_{\mathrm{init}}$ affects all quantities, and the mature transcripts typically approach their new steady state much more slowly than the other quantities, as their degradation is slow compared with the other processes.
+	\item A change in $k_{\mathrm{elong}}$ changes the steady-state amounts of nascent transcripts and nascent introns, but not those of unspliced introns and mature transcripts.
+	      The unspliced introns and mature transcripts still change temporarily, while the polymerase density adjusts to the new elongation speed.
+	      For the unspliced introns, this change may be large, as the time needed to transcribe the gene may be comparable with their lifetime.
+	      However, it disappears quickly, within a few multiples of the mean splicing time $1/k_{\mathrm{splice}}$.
+	      For the mature transcripts, the change is relatively small, as the time needed to transcribe the gene is usually short compared with their lifetime, but it disappears only as fast as the mature transcripts are degraded.
+	\item A change in $k_{\mathrm{splice}}$ affects only the unspliced introns, which approach their new steady state within a few multiples of the new mean splicing time $1/k_{\mathrm{splice}}$.
+	\item A change in $k_{\mathrm{deg}}$ affects only the mature transcripts, which approach their new steady state within hours or days.
+	      The time needed is set by the new value of $k_{\mathrm{deg}}$, so stabilized transcripts approach their new steady state more slowly.
+\end{itemize}
+The mature transcripts are typically the last to approach their new steady state, as their degradation is the slowest process in our model.
+The ratios of kinetic rates that do not involve $k_{\mathrm{deg}}$ can be estimated from the steady-state solution already before that, as they do not depend on the amount of mature transcripts, while the estimates of the ratios involving $k_{\mathrm{deg}}$ may still be biased.
+Finally, the polymerase density of long genes takes longer to approach its new steady state, which may matter when the samples are collected shortly after the change.
 
 \section{Inference Model} \label{inference_model}
 Here we describe our inference model, working with total RNA-seq data.
@@ -985,6 +1017,49 @@ By \eqref{eq:supp_flux_ss}, the flux at the end of the gene is $J(L_{\mathrm{gen
 In the same way, \eqref{eq:splice} together with $J(s+L_{\mathrm{intron}}) = k_{\mathrm{init}}$ gives $I_{\mathrm{unspliced}} = k_{\mathrm{init}} / k_{\mathrm{splice}}$.
 
 Each step of the derivation determined the value of a variable uniquely, and the steady-state solution is therefore unique.
+
+\subsection{Convergence to Steady State} \label{supp:convergence}
+Here we show how the system approaches its steady state after a step change of the kinetic rates, as described in the section \nameref{subsec:convergence}.
+We assume that the rates change at time $t = 0$ and remain constant afterwards, and we denote their new values by the same symbols as before.
+For $t > 0$, the system therefore follows the model dynamics \eqref{eq:initiation}--\eqref{eq:splice} with these new rates.
+
+\paragraph{Polymerase density and nascent RNA.}
+We denote by
+\begin{equation} \label{eq:supp_transit_time}
+	\tau(x) = \int_{0}^{x} \frac{1}{k_{\mathrm{elong}}(y)} dy
+\end{equation}
+the time needed to transcribe the gene from its start to the location $x$.
+A polymerase that is located upstream of $x$ at $t = 0$ reaches $x$ within the time $\tau(x)$, as it needs to transcribe a shorter part of the gene than a polymerase that has just entered it.
+For $t > \tau(x)$, all polymerases that pass the location $x$ during a time interval $(t, t+h)$, for any $h > 0$, therefore entered the gene after the change.
+As each of them needed the time $\tau(x)$ to reach $x$, these are the polymerases that entered the gene during the time interval $(t - \tau(x), t + h - \tau(x))$.
+By the boundary condition \eqref{eq:initiation}, the number of these polymerases is $k_{\mathrm{init}} \cdot h$, and the flux at the location $x$, i.e., the number of polymerases passing it per unit of time, is therefore equal to $k_{\mathrm{init}}$.
+Dividing the flux by the elongation speed, as in the section \nameref{supp:steady_state}, we obtain
+\begin{equation*}
+	J(x,t) = k_{\mathrm{init}}, \quad \rho(x,t) = \frac{k_{\mathrm{init}}}{k_{\mathrm{elong}}(x)} \quad \text{for } t > \tau(x),
+\end{equation*}
+which is the steady-state density \eqref{eq:rho_ss}.
+Integrating the density as in the section \nameref{supp:steady_state}, $T_{\mathrm{nascent}}$ and $I_{\mathrm{nascent}}$ are equal to their steady-state values \eqref{eq:t_nas_ss} and \eqref{eq:i_nas_ss} for $t > \tau(L_{\mathrm{gene}})$ and $t > \tau(s + L_{\mathrm{intron}})$, respectively.
+
+Here we assumed that the polymerases transcribing the gene at the time of the change also switch to the new elongation speed.
+If they keep their previous speed instead, the result above holds for the polymerases that entered the gene after the change, and the density reaches its steady state once the previous polymerases have also finished transcribing the gene.
+
+\paragraph{Unspliced introns and mature transcripts.}
+The equations \eqref{eq:splice} and \eqref{eq:mature} have the same form,
+\begin{equation*}
+	\frac{dY}{dt} = J(b,t) - k \cdot Y,
+\end{equation*}
+where $Y$ is $I_{\mathrm{unspliced}}$ or $T_{\mathrm{mature}}$, $b$ is the end of the intron or of the gene, and $k$ is $k_{\mathrm{splice}}$ or $k_{\mathrm{deg}}$, respectively.
+By the result above, the flux at the location $b$ is $J(b,t) = k_{\mathrm{init}}$ for $t > \tau(b)$.
+The difference of $Y$ from its steady-state value $k_{\mathrm{init}} / k$, given by \eqref{eq:i_unspliced_ss} and \eqref{eq:t_mat_ss}, then satisfies
+\begin{equation*}
+	\frac{d}{dt} \left( Y - \frac{k_{\mathrm{init}}}{k} \right) = -k \cdot \left( Y - \frac{k_{\mathrm{init}}}{k} \right).
+\end{equation*}
+The rate of change of the difference is thus proportional to the difference itself, which is the equation of exponential decay with the rate $k$, and its solution is
+\begin{equation*}
+	Y(t) - \frac{k_{\mathrm{init}}}{k} = \left( Y(\tau(b)) - \frac{k_{\mathrm{init}}}{k} \right) \cdot \exp \left( -k (t - \tau(b)) \right) \quad \text{for } t > \tau(b).
+\end{equation*}
+After the time $\tau(b)$, the difference from the steady state decreases by a factor of $e$ over each mean lifetime $1/k$, and, for example, after three mean lifetimes it is reduced to about 5\% of its value at $\tau(b)$.
+If the system was at steady state before the change and only $k_{\mathrm{splice}}$ or $k_{\mathrm{deg}}$ changed, the flux $J(b,t)$ does not change at all, and the same holds with $\tau(b)$ replaced by zero.
 
 \section{Inference Model} \label{supp:inference_model}
 
